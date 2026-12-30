@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2eb">
   <title>公安机关办理行政案件能力</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="notes.js"></script>
-  <script defer src="reader.js"></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script defer src="notes.js?v=2"></script>
+  <script defer src="reader.js?v=2"></script>
 </head>
 <body>
   <header class="topbar">
@@ -55,7 +55,10 @@
         </div>
         <div class="reading-grid">
           <section id="body-panel" class="body-panel card" aria-labelledby="body-heading">
-            <h2 id="body-heading">正文</h2>
+            <div class="body-header">
+              <h2 id="body-heading">正文</h2>
+              <button id="show-body-source" type="button">对照正文原图</button>
+            </div>
             <p id="body-status" class="muted"></p>
             <div id="body-text" class="transcript"></div>
           </section>
