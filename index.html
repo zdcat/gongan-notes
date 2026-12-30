@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2eb">
   <title>公安机关办理行政案件能力</title>
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script defer src="notes.js?v=5"></script>
-  <script defer src="reader.js?v=5"></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script defer src="notes.js?v=6"></script>
+  <script defer src="reader.js?v=6"></script>
 </head>
 <body>
   <header id="topbar" class="topbar">
@@ -39,7 +39,6 @@
           <h2 id="search-heading" tabindex="-1">搜索结果</h2>
           <button type="button" id="close-search">返回笔记</button>
         </div>
-        <p class="search-basis">搜索范围为目录和文字整理稿，结果链接指向 PDF 原页。</p>
         <ol id="search-results"></ol>
       </section>
 
@@ -71,10 +70,9 @@
         </div>
         <div id="text-reader" hidden>
           <div class="transcript-toolbar">
-            <p>本页文字经过识别和整理，完整内容和排版请看 PDF 原页。</p>
             <button id="show-body-source" type="button">对照正文原图</button>
           </div>
-          <div id="body-text" class="transcript card"></div>
+          <div id="body-text" class="transcript card" aria-busy="true"></div>
         </div>
       </article>
     </main>
@@ -96,10 +94,13 @@
       <h2 id="source-title"></h2>
       <div class="source-actions">
         <a id="source-link" target="_blank" rel="noopener">在新标签放大</a>
+        <button id="source-enlarge" type="button" aria-pressed="false">放大</button>
         <form method="dialog"><button type="submit">关闭</button></form>
       </div>
     </div>
-    <img id="source-image" alt="">
+    <div id="source-detail" tabindex="0" role="region" aria-label="原图，可滚动查看">
+      <img id="source-image" alt="">
+    </div>
   </dialog>
 </body>
 </html>
