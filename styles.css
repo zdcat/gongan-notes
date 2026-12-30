@@ -70,8 +70,7 @@ input {
   color: #fff;
   font-size: 1.15rem;
 }
-.top-actions, #search-form, .reading-actions, .source-actions { display: flex; gap: .5rem; align-items: center; }
-.original-button { margin-inline-start: auto; white-space: nowrap; }
+.top-actions, #search-form, .source-actions { display: flex; gap: .5rem; align-items: center; }
 #search { width: clamp(7rem, 20vw, 18rem); }
 .contents-button { display: none; }
 .layout { display: grid; grid-template-columns: 235px minmax(0, 1fr); }
@@ -99,11 +98,56 @@ input {
 }
 .sidebar a:hover { background: #ece7dc; }
 .sidebar a[aria-current="page"] { background: var(--accent-soft); color: #782f22; font-weight: 700; }
-main { min-width: 0; width: 100%; max-width: 1120px; padding: 1.5rem clamp(.9rem, 2.4vw, 2.4rem) 6rem; margin: 0 auto; }
+main { min-width: 0; width: 100%; max-width: 1680px; padding: 1.5rem clamp(.9rem, 2.4vw, 2.4rem) 6rem; margin: 0 auto; }
 .reading-header, .panel-heading, .source-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.reading-header { margin-bottom: 1.25rem; }
+.reading-header { margin-bottom: .8rem; }
 .page-number { color: var(--accent); font-size: .88rem; font-weight: 700; }
 .page-context { margin-top: .3rem; color: var(--muted); font-size: .88rem; }
+.reading-views { display: flex; flex-wrap: wrap; gap: .25rem; padding: .2rem; border: 1px solid var(--line); border-radius: .5rem; }
+.reading-views a {
+  padding: .45rem .65rem;
+  border-radius: .3rem;
+  color: var(--muted);
+  font-size: .88rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.reading-views a:hover, .reading-views a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+.reading-views a[aria-current="page"] { font-weight: 700; }
+.source-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  position: sticky;
+  top: var(--topbar-height);
+  z-index: 1;
+  padding: .45rem 0;
+  background: #f5f2eb;
+}
+.source-toolbar button { font-size: .88rem; }
+.source-toolbar button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.source-hint { margin-inline-start: auto; color: var(--muted); font-size: .82rem; }
+.source-scroll {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+.source-canvas { position: relative; min-width: 100%; }
+#original-page { display: block; width: 100%; height: auto; }
+.source-anchor { inset-inline-start: 50%; }
+#text-reader { max-width: 1045px; margin-inline: auto; }
+.transcript-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem .8rem;
+  margin-bottom: .8rem;
+  color: var(--muted);
+  font-size: .88rem;
+}
 h2 { font-size: 1rem; }
 .card {
   min-width: 0;
@@ -182,6 +226,7 @@ h2 { font-size: 1rem; }
 #total-pages { white-space: nowrap; color: var(--muted); font-size: .85rem; }
 .search-panel { padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--paper); }
 .search-panel ol { padding: 0; margin: .9rem 0 0; list-style: none; }
+.search-basis { margin-top: .55rem; color: var(--muted); font-size: .88rem; }
 .search-panel li + li { border-top: 1px solid var(--line); }
 .search-panel li { padding: .75rem 0; }
 .search-panel li a { font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: .2em; }
@@ -200,7 +245,6 @@ dialog::backdrop { background: #26201acc; }
   .sidebar { display: none; height: auto; max-height: 65vh; border-right: 0; border-bottom: 1px solid var(--line); background: var(--paper); z-index: 2; }
   .sidebar.open { display: block; }
   .reading-header { align-items: flex-start; }
-  .reading-actions { flex-wrap: wrap; }
 }
 
 @media (max-width: 530px) {
@@ -211,4 +255,8 @@ dialog::backdrop { background: #26201acc; }
   #search { flex: 1; width: 100%; min-width: 0; }
   .reading-header { flex-wrap: wrap; gap: .65rem; }
   .transcript .columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 359px) {
+  .source-hint { margin-inline-start: 0; }
 }

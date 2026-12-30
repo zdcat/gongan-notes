@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2eb">
   <title>公安机关办理行政案件能力</title>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script defer src="notes.js?v=4"></script>
-  <script defer src="reader.js?v=4"></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script defer src="notes.js?v=5"></script>
+  <script defer src="reader.js?v=5"></script>
 </head>
 <body>
   <header id="topbar" class="topbar">
@@ -15,10 +15,9 @@
       <span class="book-icon" aria-hidden="true">▤</span>
       <span>公安行政案件笔记</span>
     </div>
-    <button id="show-original" class="original-button" type="button">看原页</button>
     <div class="top-actions">
       <form id="search-form" role="search">
-        <label class="visually-hidden" for="search">搜索目录和正文</label>
+        <label class="visually-hidden" for="search">搜索目录和文字整理稿</label>
         <input id="search" name="q" type="search" placeholder="搜索笔记" autocomplete="off">
         <button type="submit">搜索</button>
       </form>
@@ -40,6 +39,7 @@
           <h2 id="search-heading" tabindex="-1">搜索结果</h2>
           <button type="button" id="close-search">返回笔记</button>
         </div>
+        <p class="search-basis">搜索范围为目录和文字整理稿，结果链接指向 PDF 原页。</p>
         <ol id="search-results"></ol>
       </section>
 
@@ -50,11 +50,32 @@
             <p id="page-number" class="page-number" tabindex="-1"></p>
             <p id="page-context" class="page-context" hidden></p>
           </div>
-          <div class="reading-actions">
-            <button id="show-body-source" type="button">对照正文原图</button>
+          <nav class="reading-views" aria-label="阅读方式">
+            <a id="original-view" data-page-link>PDF 原页</a>
+            <a id="text-view" data-page-link>文字整理稿</a>
+          </nav>
+        </div>
+        <div id="original-reader">
+          <div id="source-toolbar" class="source-toolbar" role="group" aria-label="原页显示">
+            <button id="zoom-out" type="button" aria-controls="source-scroll">缩小</button>
+            <button id="zoom-in" type="button" aria-controls="source-scroll">放大</button>
+            <button id="fit-page" type="button" aria-controls="source-scroll" aria-pressed="false">适合整页</button>
+            <span class="source-hint">左右滑动查看批注</span>
+          </div>
+          <div id="source-scroll" class="source-scroll" tabindex="0" role="region" aria-label="PDF 原页，左右滚动查看批注">
+            <div id="source-canvas" class="source-canvas">
+              <img id="original-page" width="3156" height="1659" alt="">
+              <div id="source-anchors"></div>
+            </div>
           </div>
         </div>
-        <div id="body-text" class="transcript card"></div>
+        <div id="text-reader" hidden>
+          <div class="transcript-toolbar">
+            <p>本页文字经过识别和整理，完整内容和排版请看 PDF 原页。</p>
+            <button id="show-body-source" type="button">对照正文原图</button>
+          </div>
+          <div id="body-text" class="transcript card"></div>
+        </div>
       </article>
     </main>
   </div>

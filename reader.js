@@ -8,20 +8,26 @@ const elements = Object.fromEntries(
 );
 let currentPage = 1;
 let currentTopic = null;
+let currentView = "original";
+let sourceWidth = null;
+const originalWidth = Number(elements["original-page"].getAttribute("width"));
+const originalHeight = Number(elements["original-page"].getAttribute("height"));
+const originalBody = { left: 804, width: 1247 };
 
-function pageLink(page, topic) {
+function pageLink(page, topic, view = currentView) {
   const url = new URL(location.href);
   url.hash = "";
   url.search = "";
   url.searchParams.set("page", page);
   if (topic) url.searchParams.set("section", topic);
+  if (view === "text") url.searchParams.set("view", "text");
   return url;
 }
 
-function createPageLink(label, page, topic) {
+function createPageLink(label, page, topic, view) {
   const link = document.createElement("a");
   link.textContent = label;
-  link.href = pageLink(page, topic);
+  link.href = pageLink(page, topic, view);
   link.dataset.pageLink = "";
   return link;
 }
@@ -122,9 +128,59 @@ function openImage(title, source) {
   elements["source-dialog"].scrollTop = 0;
 }
 
-function showSource(bodyOnly = false) {
-  const title = `第 ${currentPage} 页 · ${bodyOnly ? "正文原图" : "原页"}`;
-  openImage(title, asset(currentPage, bodyOnly ? "-body" : ""));
+function renderOriginal() {
+  const image = elements["original-page"];
+  image.src = asset(currentPage);
+  image.alt = `第 ${currentPage} 页 PDF 原页，含正文及左右手写批注`;
+
+  const headings = notebook.contents.filter((topic) => topic.page === currentPage).map((topic) => {
+    const heading = document.createElement(`h${topic.depth + 2}`);
+    heading.className = "visually-hidden source-anchor";
+    heading.id = topic.id;
+    heading.tabIndex = -1;
+    heading.style.top = `${(topic.sourceY / originalHeight) * 100}%`;
+    heading.textContent = topic.title;
+    return heading;
+  });
+  elements["source-anchors"].replaceChildren(...headings);
+}
+
+function sizeOriginal(centerOnBody = false) {
+  const scroll = elements["source-scroll"];
+  if (!scroll.clientWidth) return;
+
+  const canvas = elements["source-canvas"];
+  const viewportWidth = scroll.clientWidth;
+  const bodyWidth = Math.min(680, Math.max(450, viewportWidth - 96));
+  const defaultWidth = Math.round(bodyWidth * originalWidth / originalBody.width);
+  const nextWidth = sourceWidth === "fit" ? viewportWidth : Math.max(viewportWidth, sourceWidth ?? defaultWidth);
+  const center = centerOnBody || !canvas.offsetWidth
+    ? (originalBody.left + originalBody.width / 2) / originalWidth
+    : (scroll.scrollLeft + viewportWidth / 2) / canvas.offsetWidth;
+
+  canvas.style.width = `${nextWidth}px`;
+  scroll.scrollLeft = nextWidth * center - viewportWidth / 2;
+  elements["zoom-out"].disabled = nextWidth <= viewportWidth;
+  elements["zoom-in"].disabled = nextWidth >= originalWidth;
+  elements["fit-page"].setAttribute("aria-pressed", String(nextWidth <= viewportWidth));
+}
+
+function adjustOriginalZoom(direction) {
+  const canvas = elements["source-canvas"];
+  const bounds = canvas.getBoundingClientRect();
+  const toolbarBottom = elements["source-toolbar"].getBoundingClientRect().bottom;
+  const position = Math.max(0, (toolbarBottom - bounds.top) / bounds.height);
+
+  sourceWidth = direction === "fit" ? "fit" : Math.min(
+    originalWidth,
+    Math.round(bounds.width * direction)
+  );
+  sizeOriginal();
+
+  if (position > 0) {
+    const resized = canvas.getBoundingClientRect();
+    window.scrollBy(0, resized.top + resized.height * position - toolbarBottom);
+  }
 }
 
 function setContentsOpen(open) {
@@ -140,6 +196,7 @@ function readLocation({ focus = false } = {}) {
   const params = new URL(location.href).searchParams;
   const requested = Number(params.get("page"));
   currentPage = Number.isInteger(requested) && requested >= 1 && requested <= notebook.pages.length ? requested : 1;
+  currentView = params.get("view") === "text" ? "text" : "original";
   const requestedTopic = topics.get(params.get("section"));
   const exactTopic = requestedTopic?.page === currentPage ? requestedTopic : null;
   const page = notebook.pages[currentPage - 1];
@@ -150,13 +207,16 @@ function readLocation({ focus = false } = {}) {
 
   document.title = `${label} · 公安行政案件笔记`;
   elements["page-number"].textContent = `第 ${currentPage} 页 / 共 ${notebook.pages.length} 页`;
-  elements["page-context"].hidden = Boolean(openingTopic) || !continuedTopic;
-  elements["page-context"].textContent = continuedTopic ? `接上页 · ${continuedTopic.title}` : "";
+  const context = exactTopic?.title ?? (continuedTopic && !openingTopic ? `接上页 · ${continuedTopic.title}` : "");
+  elements["page-context"].hidden = !context;
+  elements["page-context"].textContent = context;
   elements["page-input"].value = currentPage;
   elements.previous.disabled = currentPage === 1;
   elements.next.disabled = currentPage === notebook.pages.length;
 
   for (const link of elements.contents.querySelectorAll("a[data-topic]")) {
+    const topic = topics.get(link.dataset.topic);
+    link.href = pageLink(topic.page, topic.id);
     if (link.dataset.topic === currentTopic?.id) {
       link.setAttribute("aria-current", "page");
     } else {
@@ -164,17 +224,35 @@ function readLocation({ focus = false } = {}) {
     }
   }
 
-  renderText(elements["body-text"], page.body, continuedTopic ? continuedTopic.depth + 3 : 3);
+  const original = currentView === "original";
+  elements["original-view"].href = pageLink(currentPage, exactTopic?.id, "original");
+  elements["text-view"].href = pageLink(currentPage, exactTopic?.id, "text");
+  elements["original-view"].setAttribute("aria-current", original ? "page" : "false");
+  elements["text-view"].setAttribute("aria-current", original ? "false" : "page");
+  elements["original-reader"].hidden = !original;
+  elements["text-reader"].hidden = original;
+  if (original) {
+    elements["body-text"].replaceChildren();
+    renderOriginal();
+  } else {
+    elements["source-anchors"].replaceChildren();
+    renderText(elements["body-text"], page.body, continuedTopic ? continuedTopic.depth + 3 : 3);
+  }
   elements["search-panel"].hidden = true;
-  elements["show-original"].hidden = false;
   elements.reader.hidden = false;
   if (focus) {
     setContentsOpen(false);
   }
   measureTopbar();
+  if (original) sizeOriginal(true);
   const heading = exactTopic && document.getElementById(exactTopic.id);
-  heading?.classList.add("section-current");
-  if (heading) heading.scrollIntoView({ block: "start" });
+  if (heading && original) {
+    window.scrollTo(0, window.scrollY + heading.getBoundingClientRect().top
+      - elements.topbar.offsetHeight - elements["source-toolbar"].offsetHeight - 24);
+  } else if (heading) {
+    heading.classList.add("section-current");
+    heading.scrollIntoView({ block: "start" });
+  }
   else if (focus) window.scrollTo(0, 0);
   if (focus) (heading ?? elements["page-number"]).focus({ preventScroll: true });
 }
@@ -205,7 +283,7 @@ function runSearch() {
   for (const item of notebook.contents) {
     if (compact(item.title).includes(query)) {
       const result = document.createElement("li");
-      result.append(createPageLink(`${item.title} · 第 ${item.page} 页`, item.page, item.id));
+      result.append(createPageLink(`${item.title} · 第 ${item.page} 页`, item.page, item.id, "original"));
       results.append(result);
     }
   }
@@ -218,18 +296,17 @@ function runSearch() {
     const line = document.createElement("p");
     const matchOffset = Math.max(0, match.toLowerCase().indexOf(query) - 30);
     line.textContent = `${matchOffset ? "…" : ""}${match.slice(matchOffset, matchOffset + 145)}`;
-    result.append(createPageLink(`第 ${pageNumber} 页`, pageNumber), line);
+    result.append(createPageLink(`第 ${pageNumber} 页`, pageNumber, null, "original"), line);
     results.append(result);
   });
 
   if (!results.childElementCount) {
     const empty = document.createElement("li");
-    empty.textContent = "没有找到匹配的目录或正文。";
+    empty.textContent = "没有找到匹配的目录或整理稿文字。";
     results.append(empty);
   }
   elements["search-results"].replaceChildren(results);
   elements.reader.hidden = true;
-  elements["show-original"].hidden = true;
   elements["search-panel"].hidden = false;
   window.scrollTo(0, 0);
   elements["search-heading"].focus({ preventScroll: true });
@@ -249,8 +326,12 @@ document.addEventListener("click", (event) => {
 });
 
 elements["toggle-contents"].addEventListener("click", () => setContentsOpen(!elements.sidebar.classList.contains("open")));
-elements["show-original"].addEventListener("click", () => showSource());
-elements["show-body-source"].addEventListener("click", () => showSource(true));
+elements["show-body-source"].addEventListener("click", () => {
+  openImage(`第 ${currentPage} 页 · 正文原图`, asset(currentPage, "-body"));
+});
+elements["zoom-out"].addEventListener("click", () => adjustOriginalZoom(1 / 1.25));
+elements["zoom-in"].addEventListener("click", () => adjustOriginalZoom(1.25));
+elements["fit-page"].addEventListener("click", () => adjustOriginalZoom("fit"));
 elements.previous.addEventListener("click", () => goTo(pageLink(currentPage - 1)));
 elements.next.addEventListener("click", () => goTo(pageLink(currentPage + 1)));
 elements["page-form"].addEventListener("submit", (event) => {
@@ -263,6 +344,7 @@ elements["search-form"].addEventListener("submit", (event) => {
 });
 elements["close-search"].addEventListener("click", () => readLocation({ focus: true }));
 window.addEventListener("popstate", () => readLocation({ focus: true }));
+window.addEventListener("resize", () => sizeOriginal());
 
 elements["page-input"].max = notebook.pages.length;
 elements["total-pages"].textContent = `/ ${notebook.pages.length}`;
