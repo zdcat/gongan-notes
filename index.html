@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>公安机关办理行政案件能力</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="notes.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="branding">
+      <span class="book-icon" aria-hidden="true">▤</span>
+      <span>公安行政案件笔记</span>
+    </div>
+    <div class="top-actions">
+      <form id="search-form" role="search">
+        <label class="visually-hidden" for="search">搜索目录、正文和旁注</label>
+        <input id="search" name="q" type="search" placeholder="搜索笔记" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+      <button id="toggle-contents" class="contents-button" type="button" aria-expanded="false" aria-controls="sidebar">目录</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav aria-label="笔记目录">
+        <h2>目录</h2>
+        <div id="contents"></div>
+      </nav>
+    </aside>
+
+    <main id="main">
+      <section id="search-panel" class="search-panel" aria-labelledby="search-heading" hidden>
+        <div class="panel-heading">
+          <h2 id="search-heading" tabindex="-1">搜索结果</h2>
+          <button type="button" id="close-search">返回笔记</button>
+        </div>
+        <ol id="search-results"></ol>
+      </section>
+
+      <article id="reader" aria-labelledby="page-title">
+        <div class="reading-header">
+          <div class="reading-title">
+            <p id="page-number" class="page-number"></p>
+            <h1 id="page-title" tabindex="-1"></h1>
+          </div>
+          <div class="reading-actions">
+            <a href="#handwritten" class="notes-jump">看批注</a>
+            <button id="show-original" type="button">看原页</button>
+          </div>
+        </div>
+        <div class="reading-grid">
+          <section id="body-panel" class="body-panel card" aria-labelledby="body-heading">
+            <h2 id="body-heading">正文</h2>
+            <p id="body-status" class="muted"></p>
+            <div id="body-text" class="transcript"></div>
+          </section>
+          <div id="handwritten" class="notes-panels">
+            <section id="left-panel" class="note-panel card" aria-labelledby="left-heading">
+              <h2 id="left-heading">左侧批注</h2>
+              <div id="left-notes"></div>
+            </section>
+            <section id="right-panel" class="note-panel card" aria-labelledby="right-heading">
+              <h2 id="right-heading">右侧批注</h2>
+              <div id="right-notes"></div>
+            </section>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <div class="page-bar" aria-label="翻页">
+    <button id="previous" type="button">上一页</button>
+    <form id="page-form">
+      <label class="visually-hidden" for="page-input">跳到页码</label>
+      <input id="page-input" name="page" type="number" min="1" required inputmode="numeric">
+      <span id="total-pages"></span>
+      <button type="submit">跳转</button>
+    </form>
+    <button id="next" type="button">下一页</button>
+  </div>
+
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <div class="source-header">
+      <h2 id="source-title"></h2>
+      <div class="source-actions">
+        <a id="source-link" target="_blank" rel="noopener">在新标签放大</a>
+        <form method="dialog"><button type="submit">关闭</button></form>
+      </div>
+    </div>
+    <img id="source-image" alt="">
+  </dialog>
+</body>
+</html>
