@@ -1,6 +1,8 @@
 "use strict";
 
 const notebook = window.noteBook;
+const topics = new Map(notebook.contents.map((item) => [item.id, item]));
+history.scrollRestoration = "manual";
 const elements = Object.fromEntries(
   Array.from(document.querySelectorAll("[id]"), (element) => [element.id, element])
 );
@@ -47,11 +49,19 @@ function makeContents() {
   elements.contents.replaceChildren(root);
 }
 
-function renderText(parent, blocks) {
+function renderText(parent, blocks, headingLevel = 3) {
   const fragment = document.createDocumentFragment();
   for (const block of blocks) {
     let element;
-    if (block.image) {
+    if (block.section) {
+      const topic = topics.get(block.section);
+      headingLevel = topic.depth + 3;
+      element = document.createElement(`h${topic.depth + 2}`);
+      element.id = topic.id;
+      element.className = `section-heading section-depth-${topic.depth}`;
+      element.textContent = topic.title;
+      element.tabIndex = -1;
+    } else if (block.image) {
       element = document.createElement("figure");
       const link = document.createElement("a");
       link.href = block.image;
@@ -72,29 +82,22 @@ function renderText(parent, blocks) {
       element.className = block.comparison ? "comparison columns" : "columns";
       for (const column of block.columns) {
         const section = document.createElement("section");
-        const heading = document.createElement("h3");
+        const heading = document.createElement(`h${headingLevel}`);
         const content = document.createElement("div");
         heading.textContent = column.title;
-        renderText(content, column.body);
+        heading.className = "column-heading";
+        renderText(content, column.body, Math.min(6, headingLevel + 1));
         section.append(heading, content);
         element.append(section);
       }
     } else {
-      element = document.createElement(block.heading ? "h3" : "p");
+      element = document.createElement(block.heading ? `h${headingLevel}` : "p");
+      if (block.heading) element.className = "paragraph-heading";
       element.textContent = block.text;
     }
     fragment.append(element);
   }
   parent.replaceChildren(fragment);
-}
-
-function headingForTopic(topic) {
-  if (!topic) return null;
-  const title = compact(topic.title).replace(/[：:、＝=《》]/g, "");
-  return Array.from(elements["body-text"].querySelectorAll("h3")).find((heading) => {
-    const text = compact(heading.textContent).replace(/[：:、＝=《》]/g, "");
-    return text.startsWith(title);
-  });
 }
 
 function asset(page, suffix = "") {
@@ -110,47 +113,9 @@ function openImage(title, source) {
   elements["source-dialog"].scrollTop = 0;
 }
 
-function showSource(side = "") {
-  const labels = { left: "左侧批注", right: "右侧批注", body: "正文原图" };
-  const title = `第 ${currentPage} 页 · ${labels[side] ?? "原页"}`;
-  openImage(title, asset(currentPage, side ? `-${side}` : ""));
-}
-
-function showNotes(side, page, notes, size, reviewed) {
-  const label = side === "left" ? "左侧批注" : "右侧批注";
-  const parent = elements[`${side}-notes`];
-  const imageLink = document.createElement("a");
-  const image = document.createElement("img");
-  imageLink.href = asset(page, `-${side}`);
-  imageLink.className = "image-link";
-  imageLink.dataset.sourceSide = side;
-  imageLink.setAttribute("aria-label", `放大第 ${page} 页${label}`);
-  image.src = imageLink.href;
-  image.alt = `第 ${page} 页${label}原图`;
-  image.decoding = "async";
-  [image.width, image.height] = size;
-  imageLink.append(image);
-
-  const text = document.createElement("div");
-  text.className = "transcript";
-  renderText(text, notes);
-
-  if (reviewed && notes.length) {
-    parent.replaceChildren(text, imageLink);
-    return;
-  }
-  if (notes.length) {
-    const details = document.createElement("details");
-    const summary = document.createElement("summary");
-    summary.textContent = "展开手写识别稿";
-    const hint = document.createElement("p");
-    hint.className = "muted";
-    hint.textContent = "手写、箭头和圈画请对照上方原图。";
-    details.append(summary, hint, text);
-    parent.replaceChildren(imageLink, details);
-    return;
-  }
-  parent.replaceChildren(imageLink);
+function showSource(bodyOnly = false) {
+  const title = `第 ${currentPage} 页 · ${bodyOnly ? "正文原图" : "原页"}`;
+  openImage(title, asset(currentPage, bodyOnly ? "-body" : ""));
 }
 
 function setContentsOpen(open) {
@@ -158,22 +123,26 @@ function setContentsOpen(open) {
   elements["toggle-contents"].setAttribute("aria-expanded", String(open));
 }
 
+function measureTopbar() {
+  document.documentElement.style.setProperty("--topbar-height", `${elements.topbar.offsetHeight}px`);
+}
+
 function readLocation({ focus = false } = {}) {
   const params = new URL(location.href).searchParams;
   const requested = Number(params.get("page"));
   currentPage = Number.isInteger(requested) && requested >= 1 && requested <= notebook.pages.length ? requested : 1;
-  const exactTopic = notebook.contents.find((item) => item.id === params.get("section") && item.page === currentPage);
-  currentTopic = exactTopic ?? notebook.contents.findLast((item) => item.depth === 0 && item.page <= currentPage);
+  const requestedTopic = topics.get(params.get("section"));
+  const exactTopic = requestedTopic?.page === currentPage ? requestedTopic : null;
   const page = notebook.pages[currentPage - 1];
+  const openingTopic = topics.get(page.body[0]?.section);
+  const continuedTopic = notebook.contents.findLast((item) => item.page < currentPage);
+  currentTopic = exactTopic ?? openingTopic ?? continuedTopic;
   const label = currentTopic?.title ?? "公安机关办理行政案件能力";
-  elements.reader.classList.toggle("has-comparison", page.body.some((block) => block.comparison));
 
   document.title = `${label} · 公安行政案件笔记`;
   elements["page-number"].textContent = `第 ${currentPage} 页 / 共 ${notebook.pages.length} 页`;
-  elements["page-title"].textContent = label;
-  elements["body-status"].textContent = page.bodyReviewed || page.reviewed
-    ? "已对照原页整理"
-    : "已按版面整理识别稿，点图可放大。";
+  elements["page-context"].hidden = Boolean(openingTopic) || !continuedTopic;
+  elements["page-context"].textContent = continuedTopic ? `接上页 · ${continuedTopic.title}` : "";
   elements["page-input"].value = currentPage;
   elements.previous.disabled = currentPage === 1;
   elements.next.disabled = currentPage === notebook.pages.length;
@@ -186,23 +155,19 @@ function readLocation({ focus = false } = {}) {
     }
   }
 
-  renderText(elements["body-text"], page.body);
-  showNotes("left", currentPage, page.left, page.sizes.left, page.reviewed);
-  showNotes("right", currentPage, page.right, page.sizes.right, page.reviewed);
+  renderText(elements["body-text"], page.body, continuedTopic ? continuedTopic.depth + 3 : 3);
   elements["search-panel"].hidden = true;
+  elements["show-original"].hidden = false;
   elements.reader.hidden = false;
   if (focus) {
     setContentsOpen(false);
-    window.scrollTo(0, 0);
-    const heading = headingForTopic(exactTopic);
-    if (heading && heading !== elements["body-text"].firstElementChild) {
-      heading.tabIndex = -1;
-      heading.scrollIntoView({ block: "start" });
-      heading.focus({ preventScroll: true });
-    } else {
-      elements["page-title"].focus({ preventScroll: true });
-    }
   }
+  measureTopbar();
+  const heading = exactTopic && document.getElementById(exactTopic.id);
+  heading?.classList.add("section-current");
+  if (heading) heading.scrollIntoView({ block: "start" });
+  else if (focus) window.scrollTo(0, 0);
+  if (focus) (heading ?? elements["page-number"]).focus({ preventScroll: true });
 }
 
 function goTo(url) {
@@ -238,29 +203,24 @@ function runSearch() {
 
   notebook.pages.forEach((page, index) => {
     const pageNumber = index + 1;
-    const regions = [["正文", page.body], ["左侧批注", page.left], ["右侧批注", page.right]];
+    const match = searchableText(page.body).find((text) => compact(text).includes(query));
+    if (!match) return;
     const result = document.createElement("li");
-    for (const [name, blocks] of regions) {
-      const match = searchableText(blocks).find((text) => compact(text).includes(query));
-      if (!match) continue;
-      const line = document.createElement("p");
-      const matchOffset = Math.max(0, match.toLowerCase().indexOf(query) - 30);
-      line.textContent = `${name} · ${matchOffset ? "…" : ""}${match.slice(matchOffset, matchOffset + 145)}`;
-      result.append(line);
-    }
-    if (result.childElementCount) {
-      result.prepend(createPageLink(`第 ${pageNumber} 页`, pageNumber));
-      results.append(result);
-    }
+    const line = document.createElement("p");
+    const matchOffset = Math.max(0, match.toLowerCase().indexOf(query) - 30);
+    line.textContent = `${matchOffset ? "…" : ""}${match.slice(matchOffset, matchOffset + 145)}`;
+    result.append(createPageLink(`第 ${pageNumber} 页`, pageNumber), line);
+    results.append(result);
   });
 
   if (!results.childElementCount) {
     const empty = document.createElement("li");
-    empty.textContent = "没有找到匹配的目录或识别文字。";
+    empty.textContent = "没有找到匹配的目录或正文。";
     results.append(empty);
   }
   elements["search-results"].replaceChildren(results);
   elements.reader.hidden = true;
+  elements["show-original"].hidden = true;
   elements["search-panel"].hidden = false;
   window.scrollTo(0, 0);
   elements["search-heading"].focus({ preventScroll: true });
@@ -273,10 +233,6 @@ document.addEventListener("click", (event) => {
     event.preventDefault();
     goTo(target.href);
   }
-  if (target?.hasAttribute("data-source-side")) {
-    event.preventDefault();
-    showSource(target.dataset.sourceSide);
-  }
   if (target?.hasAttribute("data-figure-title")) {
     event.preventDefault();
     openImage(`第 ${currentPage} 页 · ${target.dataset.figureTitle}`, target.href);
@@ -285,7 +241,7 @@ document.addEventListener("click", (event) => {
 
 elements["toggle-contents"].addEventListener("click", () => setContentsOpen(!elements.sidebar.classList.contains("open")));
 elements["show-original"].addEventListener("click", () => showSource());
-elements["show-body-source"].addEventListener("click", () => showSource("body"));
+elements["show-body-source"].addEventListener("click", () => showSource(true));
 elements.previous.addEventListener("click", () => goTo(pageLink(currentPage - 1)));
 elements.next.addEventListener("click", () => goTo(pageLink(currentPage + 1)));
 elements["page-form"].addEventListener("submit", (event) => {
@@ -302,4 +258,5 @@ window.addEventListener("popstate", () => readLocation({ focus: true }));
 elements["page-input"].max = notebook.pages.length;
 elements["total-pages"].textContent = `/ ${notebook.pages.length}`;
 makeContents();
+new ResizeObserver(measureTopbar).observe(elements.topbar);
 readLocation();

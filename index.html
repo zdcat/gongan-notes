@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2eb">
   <title>公安机关办理行政案件能力</title>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script defer src="notes.js?v=2"></script>
-  <script defer src="reader.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script defer src="notes.js?v=3"></script>
+  <script defer src="reader.js?v=3"></script>
 </head>
 <body>
-  <header class="topbar">
+  <header id="topbar" class="topbar">
     <div class="branding">
       <span class="book-icon" aria-hidden="true">▤</span>
       <span>公安行政案件笔记</span>
     </div>
+    <button id="show-original" class="original-button" type="button">看原页</button>
     <div class="top-actions">
       <form id="search-form" role="search">
-        <label class="visually-hidden" for="search">搜索目录、正文和旁注</label>
+        <label class="visually-hidden" for="search">搜索目录和正文</label>
         <input id="search" name="q" type="search" placeholder="搜索笔记" autocomplete="off">
         <button type="submit">搜索</button>
       </form>
@@ -43,36 +44,17 @@
       </section>
 
       <article id="reader" aria-labelledby="page-title">
+        <h1 id="page-title" class="visually-hidden">公安机关办理行政案件能力</h1>
         <div class="reading-header">
           <div class="reading-title">
-            <p id="page-number" class="page-number"></p>
-            <h1 id="page-title" tabindex="-1"></h1>
+            <p id="page-number" class="page-number" tabindex="-1"></p>
+            <p id="page-context" class="page-context" hidden></p>
           </div>
           <div class="reading-actions">
-            <a href="#handwritten" class="notes-jump">看批注</a>
-            <button id="show-original" type="button">看原页</button>
+            <button id="show-body-source" type="button">对照正文原图</button>
           </div>
         </div>
-        <div class="reading-grid">
-          <section id="body-panel" class="body-panel card" aria-labelledby="body-heading">
-            <div class="body-header">
-              <h2 id="body-heading">正文</h2>
-              <button id="show-body-source" type="button">对照正文原图</button>
-            </div>
-            <p id="body-status" class="muted"></p>
-            <div id="body-text" class="transcript"></div>
-          </section>
-          <div id="handwritten" class="notes-panels">
-            <section id="left-panel" class="note-panel card" aria-labelledby="left-heading">
-              <h2 id="left-heading">左侧批注</h2>
-              <div id="left-notes"></div>
-            </section>
-            <section id="right-panel" class="note-panel card" aria-labelledby="right-heading">
-              <h2 id="right-heading">右侧批注</h2>
-              <div id="right-notes"></div>
-            </section>
-          </div>
-        </div>
+        <div id="body-text" class="transcript card"></div>
       </article>
     </main>
   </div>
