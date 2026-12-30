@@ -75,38 +75,36 @@ function renderFigure(block) {
   [image.width, image.height] = block.size;
   link.append(image);
   figure.append(link);
-  if (!block.annotation) {
-    const caption = document.createElement("figcaption");
-    caption.textContent = title;
-    figure.append(caption);
-  }
+  const caption = document.createElement("figcaption");
+  caption.textContent = title;
+  figure.append(caption);
   return figure;
 }
 
-function renderAnnotations(block, fragment) {
-  if (!block.annotations?.length) return;
-
-  const notes = document.createElement("aside");
-  notes.className = "annotations";
-  notes.setAttribute("aria-label", "对应原页批注");
-  for (const note of block.annotations) {
-    const item = document.createElement("div");
-    item.className = "annotation";
-    const label = document.createElement("div");
-    label.className = "annotation-label";
-    label.textContent = note.title;
-    item.append(label, renderFigure(note));
-    if (note.detail) {
-      const context = document.createElement("a");
-      context.className = "annotation-context";
-      context.href = note.detail.image;
-      context.dataset.figureTitle = `${note.title} · 正文与箭头`;
-      context.textContent = "查看原箭头和所指正文";
-      item.append(context);
+function renderNotes(notes, fragment, headingLevel) {
+  for (const note of notes) {
+    const aside = document.createElement("aside");
+    aside.className = "margin-note";
+    const heading = document.createElement(`h${headingLevel}`);
+    heading.className = "margin-note-heading";
+    const label = document.createElement("span");
+    label.className = "margin-note-label";
+    label.textContent = "原版批注";
+    const title = document.createElement("span");
+    title.textContent = note.title;
+    heading.append(label, title);
+    if (note.pending) {
+      const status = createPageLink("转写待校", currentPage, null, "original");
+      status.className = "margin-note-status";
+      status.setAttribute("aria-label", "转写待校，查看 PDF 原页");
+      heading.append(status);
     }
-    notes.append(item);
+    const content = document.createElement("div");
+    content.className = "margin-note-content";
+    renderText(content, note.body, Math.min(6, headingLevel + 1));
+    aside.append(heading, content);
+    fragment.append(aside);
   }
-  fragment.append(notes);
 }
 
 function setParagraphText(element, block) {
@@ -127,12 +125,46 @@ function setParagraphText(element, block) {
   });
 }
 
-function renderSourceChecks(block, fragment) {
-  if (!block.sourceChecks?.length) return;
-  const group = document.createElement("div");
-  group.className = "source-checks";
-  for (const source of block.sourceChecks) group.append(renderFigure(source));
-  fragment.append(group);
+function renderTable(block) {
+  const table = document.createElement("table");
+  table.className = "reading-table";
+  if (block.title) table.createCaption().textContent = block.title;
+  const headings = table.createTHead().insertRow();
+  for (const label of block.table.headers) {
+    const header = document.createElement("th");
+    header.scope = "col";
+    header.textContent = label;
+    headings.append(header);
+  }
+  const body = table.createTBody();
+  for (const row of block.table.rows) {
+    const item = body.insertRow();
+    row.forEach((value, index) => {
+      const cell = item.insertCell();
+      cell.dataset.label = block.table.headers[index];
+      cell.textContent = value || "—";
+    });
+  }
+  return table;
+}
+
+function renderSteps(block, headingLevel) {
+  const element = document.createElement("section");
+  element.className = "reading-sequence";
+  if (block.title) {
+    const heading = document.createElement(`h${headingLevel}`);
+    heading.textContent = block.title;
+    element.append(heading);
+  }
+  const list = document.createElement("ol");
+  list.className = block.numbered ? "numbered-steps" : "flow-steps";
+  for (const step of block.steps) {
+    const item = document.createElement("li");
+    item.textContent = step;
+    list.append(item);
+  }
+  element.append(list);
+  return element;
 }
 
 function renderText(parent, blocks, headingLevel = 3) {
@@ -147,6 +179,10 @@ function renderText(parent, blocks, headingLevel = 3) {
       element.className = `section-heading section-depth-${topic.depth}`;
       element.textContent = block.text ?? topic.title;
       element.tabIndex = -1;
+    } else if (block.table) {
+      element = renderTable(block);
+    } else if (block.steps) {
+      element = renderSteps(block, headingLevel);
     } else if (block.image) {
       element = renderFigure(block);
     } else if (block.entry !== undefined) {
@@ -188,15 +224,19 @@ function renderText(parent, blocks, headingLevel = 3) {
         section.append(heading, content);
         element.append(section);
       }
-    } else {
+    } else if (block.text !== undefined) {
       element = document.createElement(block.heading ? `h${headingLevel}` : "p");
       if (block.heading) element.className = "paragraph-heading";
       if (block.option) element.className = "answer-option";
       setParagraphText(element, block);
     }
-    fragment.append(element);
-    renderSourceChecks(block, fragment);
-    renderAnnotations(block, fragment);
+    if (element) fragment.append(element);
+    if (block.sourceCheck) {
+      const link = createPageLink(block.sourceLabel ?? "此处原文待校 · 对照 PDF", currentPage, null, "original");
+      link.className = "reading-source-link";
+      fragment.append(link);
+    }
+    if (block.notes) renderNotes(block.notes, fragment, Math.min(6, headingLevel + 1));
   }
   parent.replaceChildren(fragment);
 }
@@ -227,7 +267,7 @@ function loadScript(name) {
   if (!pageScripts.has(name)) {
     pageScripts.set(name, new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = `pages/transcript/${name}.js?v=6`;
+      script.src = `pages/reading/${name}.js?v=7`;
       script.onload = resolve;
       script.onerror = () => {
         pageScripts.delete(name);
@@ -456,7 +496,7 @@ document.addEventListener("click", (event) => {
 
 elements["toggle-contents"].addEventListener("click", () => setContentsOpen(!elements.sidebar.classList.contains("open")));
 elements["show-body-source"].addEventListener("click", () => {
-  openImage(`第 ${currentPage} 页 · 正文原图`, asset(currentPage, "-body"));
+  openImage(`第 ${currentPage} 页 · PDF 原页`, asset(currentPage));
 });
 elements["source-enlarge"].addEventListener("click", () => {
   setImageZoom(elements["source-enlarge"].getAttribute("aria-pressed") !== "true");
