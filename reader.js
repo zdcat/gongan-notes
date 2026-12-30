@@ -90,6 +90,15 @@ function renderText(parent, blocks, headingLevel = 3) {
         section.append(heading, content);
         element.append(section);
       }
+    } else if (block.annotation) {
+      element = document.createElement("div");
+      element.className = "annotation";
+      const label = document.createElement("div");
+      label.className = "annotation-label";
+      label.textContent = "原页批注";
+      const content = document.createElement("p");
+      content.textContent = block.text;
+      element.append(label, content);
     } else {
       element = document.createElement(block.heading ? `h${headingLevel}` : "p");
       if (block.heading) element.className = "paragraph-heading";

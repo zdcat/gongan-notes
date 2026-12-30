@@ -114,6 +114,22 @@ h2 { font-size: 1rem; }
 }
 .transcript { color: #373329; line-height: 1.85; overflow-wrap: anywhere; }
 .transcript p { margin: .75rem 0; }
+.transcript .annotation {
+  margin: .85rem 0;
+  padding: .65rem .85rem .75rem;
+  border: 1px solid #c5dace;
+  border-inline-start: .25rem solid #4b836b;
+  border-radius: .45rem;
+  background: #edf6ef;
+}
+.annotation-label {
+  margin-bottom: .2rem;
+  color: #315c49;
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.transcript .annotation p { margin: 0; }
 .transcript .paragraph-heading { margin: 1.25rem 0 .4rem; color: #493b31; font-size: 1.02rem; line-height: 1.5; }
 .section-heading {
   scroll-margin-top: calc(var(--topbar-height) + 14px);
