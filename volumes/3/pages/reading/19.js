@@ -1,0 +1,1 @@
+window.verbatimPages[19] = {"body":[{"title":"现场勘验笔录","image":"volumes/3/pages/19-form-1.webp","size":[947,1348]},{"text":"","notes":[{"title":"正文手写","body":[{"text":"勘验事由：20××年6月9日8时40分，××派出所接群众报"},{"text":"警称：××市人民公园人工湖西侧凉亭内发现一中年妇女被打伤"},{"text":"被害人已被送医院抢救，现场地上有血迹，请速派人勘验现场。"}],"pending":true}]}],"transcriptionPending":true};

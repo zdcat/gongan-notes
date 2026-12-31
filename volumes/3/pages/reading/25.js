@@ -1,0 +1,1 @@
+window.verbatimPages[25] = {"body":[{"title":"呈请扣押报告书","image":"volumes/3/pages/25-form-1.webp","size":[558,656]},{"title":"扣押决定书","image":"volumes/3/pages/25-form-2.webp","size":[917,609]}],"transcriptionPending":true};

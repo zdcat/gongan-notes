@@ -1,0 +1,1 @@
+window.verbatimPages[29] = {"body":[{"title":"辨认笔录","image":"volumes/3/pages/29-form-1.webp","size":[947,656]},{"title":"辨认照片表样","image":"volumes/3/pages/29-form-2.webp","size":[499,694]}],"transcriptionPending":true};

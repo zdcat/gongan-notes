@@ -1,4 +1,4 @@
-const parts = await import("./parts.js?v=11");
+const parts = await import("./parts.js?v=12");
 const part = parts.catalog.find(({ id }) => id === new URL(location.href).searchParams.get("part"))
   ?? parts.catalog[0];
 const picker = document.getElementById("part");
@@ -18,7 +18,7 @@ picker.addEventListener("change", () => {
 window.activePart = part;
 document.getElementById("page-title").textContent = part.title;
 try {
-  await import(part.id === "1" ? "./notes.js?v=10" : `./volumes/${part.id}/notes.js?v=11`);
+  await import(part.id === "1" ? "./notes.js?v=10" : `./volumes/${part.id}/notes.js?v=12`);
   await import("./reader.js?v=11");
 } catch (error) {
   document.getElementById("original-reader").hidden = true;
