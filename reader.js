@@ -240,7 +240,25 @@ function renderTable(block) {
       const cell = item.insertCell();
       cell.dataset.label = block.table.headers[index];
       cell.textContent = value || "—";
+      if (index > 0 && block.table.barScale) {
+        const bar = document.createElement("span");
+        bar.className = "reading-table-bar";
+        bar.dataset.series = String(index);
+        bar.style.width = `${Number(value) / block.table.barScale * 100}%`;
+        bar.setAttribute("aria-hidden", "true");
+        cell.append(bar);
+      }
     });
+  }
+  if (block.table.layout === "grid") {
+    table.classList.add("reading-table-grid");
+    const scroll = document.createElement("div");
+    scroll.className = "reading-table-scroll";
+    scroll.tabIndex = 0;
+    scroll.setAttribute("role", "region");
+    scroll.setAttribute("aria-label", block.title);
+    scroll.append(table);
+    return scroll;
   }
   return table;
 }
