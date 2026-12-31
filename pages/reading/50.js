@@ -145,7 +145,8 @@ window.verbatimPages[50] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t50-3"
     },
     {
       "comparison": true,

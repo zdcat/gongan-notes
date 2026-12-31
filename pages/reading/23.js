@@ -52,7 +52,8 @@ window.verbatimPages[23] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t23-6"
     },
     {
       "entry": "审批",
@@ -60,7 +61,8 @@ window.verbatimPages[23] = {
         {
           "text": "办案民警可以自行组织辨认，无需审批"
         }
-      ]
+      ],
+      "topic": "t23-7"
     },
     {
       "entry": "辨认过程",
@@ -81,7 +83,8 @@ window.verbatimPages[23] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t23-8"
     },
     {
       "entry": "混杂辨认",
@@ -99,7 +102,8 @@ window.verbatimPages[23] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t23-9"
     },
     {
       "entry": "辨认笔录",
@@ -107,7 +111,8 @@ window.verbatimPages[23] = {
         {
           "text": "辨认经过和结果，应当制作辨认笔录，由办案人民警察和辨认人签名或者捺指印。必要时，应当对辨认过程进行录音、录像。【2024年公安院校联考对辨认笔录文书进行了考查】"
         }
-      ]
+      ],
+      "topic": "t23-10"
     },
     {
       "image": "pages/transcript/23-figure-0.webp",
@@ -125,7 +130,8 @@ window.verbatimPages[23] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t23-11"
     },
     {
       "section": "s17",
@@ -137,7 +143,8 @@ window.verbatimPages[23] = {
         {
           "text": "办理行政案件需要异地公安机关协作的，应当制作办案协作函件。负责协作的公安机关接到请求协作的函件后，应当办理"
         }
-      ]
+      ],
+      "topic": "t23-13"
     },
     {
       "entry": "异地传唤",
@@ -155,7 +162,8 @@ window.verbatimPages[23] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t23-14"
     },
     {
       "entry": "远程共同取证",
@@ -186,7 +194,8 @@ window.verbatimPages[23] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t23-15"
     }
   ]
 };

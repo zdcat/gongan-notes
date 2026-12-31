@@ -6,6 +6,7 @@ history.scrollRestoration = "manual";
 const elements = Object.fromEntries(
   Array.from(document.querySelectorAll("[id]"), (element) => [element.id, element])
 );
+const contentsLinks = new Map();
 let currentPage = 1;
 let currentTopic = null;
 let currentView = "text";
@@ -39,24 +40,62 @@ function createPageLink(label, page, topic, view) {
 function makeContents() {
   const root = document.createElement("ul");
   const lists = [root];
-  const lastItems = [];
+  const branches = [];
 
   for (const item of notebook.contents) {
     if (!lists[item.depth]) {
       const list = document.createElement("ul");
-      lastItems[item.depth - 1].append(list);
+      const { entry, row, topic } = branches[item.depth - 1];
+      list.id = `contents-${topic.id}`;
+      list.hidden = true;
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "contents-toggle";
+      toggle.setAttribute("aria-controls", list.id);
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", `${topic.title}的子目录`);
+      toggle.addEventListener("click", () => setBranchOpen(list, list.hidden));
+      row.prepend(toggle);
+      entry.append(list);
       lists[item.depth] = list;
     }
     const entry = document.createElement("li");
+    const row = document.createElement("div");
+    row.className = "contents-row";
     const link = createPageLink(item.title, item.page, item.id);
-    link.dataset.topic = item.id;
-    entry.append(link);
+    contentsLinks.set(item.id, link);
+    row.append(link);
+    entry.append(row);
     lists[item.depth].append(entry);
-    lastItems[item.depth] = entry;
+    branches[item.depth] = { entry, row, topic: item };
     lists.length = item.depth + 1;
   }
 
   elements.contents.replaceChildren(root);
+}
+
+function setBranchOpen(list, open) {
+  list.hidden = !open;
+  list.previousElementSibling.querySelector("button").setAttribute("aria-expanded", String(open));
+}
+
+function revealContentsTopic() {
+  const link = contentsLinks.get(currentTopic?.id);
+  if (!link) return;
+  const children = document.getElementById(`contents-${currentTopic.id}`);
+  if (children) setBranchOpen(children, true);
+  for (let list = link.closest("ul[id]"); list; list = list.parentElement.closest("ul[id]")) {
+    setBranchOpen(list, true);
+  }
+}
+
+function topicHeading(topic, title = topic.title) {
+  const heading = document.createElement(`h${Math.min(6, topic.depth + 2)}`);
+  heading.id = topic.id;
+  heading.className = `section-heading section-depth-${topic.depth}`;
+  heading.textContent = title;
+  heading.tabIndex = -1;
+  return heading;
 }
 
 function renderFigure(block) {
@@ -171,14 +210,16 @@ function renderText(parent, blocks, headingLevel = 3) {
   const fragment = document.createDocumentFragment();
   for (const block of blocks) {
     let element;
+    const detail = topics.get(block.topic);
+    const detailHeadingLevel = detail ? Math.min(6, detail.depth + 3) : headingLevel;
+    const useTextAsTitle = detail && block.text === detail.title;
+    if (detail && !block.entry && !useTextAsTitle) fragment.append(topicHeading(detail));
     if (block.section) {
       const topic = topics.get(block.section);
       headingLevel = Math.min(6, topic.depth + 3);
-      element = document.createElement(`h${topic.depth + 2}`);
-      element.id = topic.id;
-      element.className = `section-heading section-depth-${topic.depth}`;
-      element.textContent = block.text ?? topic.title;
-      element.tabIndex = -1;
+      element = topicHeading(topic, block.text);
+    } else if (useTextAsTitle) {
+      element = topicHeading(detail);
     } else if (block.table) {
       element = renderTable(block);
     } else if (block.steps) {
@@ -189,10 +230,10 @@ function renderText(parent, blocks, headingLevel = 3) {
       element = document.createElement("section");
       element.className = "table-entry";
       const content = document.createElement("div");
-      const heading = document.createElement(`h${headingLevel}`);
-      heading.textContent = block.entry;
+      const heading = detail ? topicHeading(detail, block.entry) : document.createElement(`h${headingLevel}`);
+      if (!detail) heading.textContent = block.entry;
       if (block.entry) element.append(heading);
-      renderText(content, block.body, Math.min(6, headingLevel + 1));
+      renderText(content, block.body, detail ? detailHeadingLevel : Math.min(6, headingLevel + 1));
       element.append(content);
     } else if (block.cells) {
       element = document.createElement("div");
@@ -236,7 +277,7 @@ function renderText(parent, blocks, headingLevel = 3) {
       link.className = "reading-source-link";
       fragment.append(link);
     }
-    if (block.notes) renderNotes(block.notes, fragment, Math.min(6, headingLevel + 1));
+    if (block.notes) renderNotes(block.notes, fragment, detail ? detailHeadingLevel : Math.min(6, headingLevel + 1));
   }
   parent.replaceChildren(fragment);
 }
@@ -267,7 +308,7 @@ function loadScript(name) {
   if (!pageScripts.has(name)) {
     pageScripts.set(name, new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = `pages/reading/${name}.js?v=7`;
+      script.src = `pages/reading/${name}.js?v=8`;
       script.onload = resolve;
       script.onerror = () => {
         pageScripts.delete(name);
@@ -286,7 +327,7 @@ function renderOriginal() {
   image.alt = `第 ${currentPage} 页 PDF 原页，含正文及左右手写批注`;
 
   const headings = notebook.contents.filter((topic) => topic.page === currentPage).map((topic) => {
-    const heading = document.createElement(`h${topic.depth + 2}`);
+    const heading = document.createElement(`h${Math.min(6, topic.depth + 2)}`);
     heading.className = "visually-hidden source-anchor";
     heading.id = topic.id;
     heading.tabIndex = -1;
@@ -297,7 +338,7 @@ function renderOriginal() {
   elements["source-anchors"].replaceChildren(...headings);
 }
 
-function sizeOriginal(centerOnBody = false) {
+function sizeOriginal(centerOnBody = false, sourceX) {
   const scroll = elements["source-scroll"];
   if (!scroll.clientWidth) return;
 
@@ -307,7 +348,7 @@ function sizeOriginal(centerOnBody = false) {
   const defaultWidth = Math.round(bodyWidth * originalWidth / originalBody.width);
   const nextWidth = sourceWidth === "fit" ? viewportWidth : Math.max(viewportWidth, sourceWidth ?? defaultWidth);
   const center = centerOnBody || !canvas.offsetWidth
-    ? (originalBody.left + originalBody.width / 2) / originalWidth
+    ? (sourceX ?? (originalBody.left + originalBody.width / 2)) / originalWidth
     : (scroll.scrollLeft + viewportWidth / 2) / canvas.offsetWidth;
 
   canvas.style.width = `${nextWidth}px`;
@@ -336,8 +377,10 @@ function adjustOriginalZoom(direction) {
 }
 
 function setContentsOpen(open) {
+  if (open) revealContentsTopic();
   elements.sidebar.classList.toggle("open", open);
   elements["toggle-contents"].setAttribute("aria-expanded", String(open));
+  if (open) contentsLinks.get(currentTopic?.id)?.scrollIntoView({ block: "nearest" });
 }
 
 function measureTopbar() {
@@ -352,9 +395,10 @@ async function readLocation({ focus = false } = {}) {
   currentView = params.get("view") === "original" ? "original" : "text";
   const requestedTopic = topics.get(params.get("section"));
   const exactTopic = requestedTopic?.page === currentPage ? requestedTopic : null;
-  const openingTopic = notebook.contents.find((topic) => topic.page === currentPage && topic.sourceY < 205);
-  const continuedTopic = notebook.contents.findLast((item) => item.page < currentPage);
-  currentTopic = exactTopic ?? openingTopic ?? continuedTopic;
+  const openingTopic = notebook.contents.find((topic) => !topic.detail && topic.page === currentPage && topic.sourceY < 205);
+  const continuedTopic = notebook.contents.findLast((item) => !item.detail && item.page < currentPage);
+  const firstDetail = notebook.contents.find((item) => item.detail && item.page === currentPage && item.sourceY < 205);
+  currentTopic = exactTopic ?? openingTopic ?? firstDetail ?? continuedTopic;
   const label = currentTopic?.title ?? "公安机关办理行政案件能力";
 
   document.title = `${label} · 公安行政案件笔记`;
@@ -366,15 +410,16 @@ async function readLocation({ focus = false } = {}) {
   elements.previous.disabled = currentPage === 1;
   elements.next.disabled = currentPage === notebook.pageCount;
 
-  for (const link of elements.contents.querySelectorAll("a[data-topic]")) {
-    const topic = topics.get(link.dataset.topic);
+  for (const [id, link] of contentsLinks) {
+    const topic = topics.get(id);
     link.href = pageLink(topic.page, topic.id);
-    if (link.dataset.topic === currentTopic?.id) {
+    if (id === currentTopic?.id) {
       link.setAttribute("aria-current", "page");
     } else {
       link.removeAttribute("aria-current");
     }
   }
+  revealContentsTopic();
 
   const original = currentView === "original";
   elements["original-view"].href = pageLink(currentPage, exactTopic?.id, "original");
@@ -411,7 +456,7 @@ async function readLocation({ focus = false } = {}) {
     text.setAttribute("aria-busy", "false");
   }
   measureTopbar();
-  if (original) sizeOriginal(true);
+  if (original) sizeOriginal(true, exactTopic?.sourceX);
   const heading = exactTopic && document.getElementById(exactTopic.id);
   if (heading && original) {
     window.scrollTo(0, window.scrollY + heading.getBoundingClientRect().top

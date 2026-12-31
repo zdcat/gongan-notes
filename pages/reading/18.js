@@ -68,7 +68,8 @@ window.verbatimPages[18] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t18-6"
     },
     {
       "cells": [
@@ -110,7 +111,8 @@ window.verbatimPages[18] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t18-7"
     },
     {
       "cells": [
@@ -132,7 +134,8 @@ window.verbatimPages[18] = {
           }
         ]
       ],
-      "header": false
+      "header": false,
+      "topic": "t18-8"
     },
     {
       "cells": [
@@ -199,7 +202,8 @@ window.verbatimPages[18] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t18-9"
     },
     {
       "cells": [

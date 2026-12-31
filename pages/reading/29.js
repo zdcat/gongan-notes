@@ -1,7 +1,8 @@
 window.verbatimPages[29] = {
   "body": [
     {
-      "text": "【桐哥补充】：当场收缴罚款"
+      "text": "【桐哥补充】：当场收缴罚款",
+      "topic": "t29-0"
     },
     {
       "entry": "情形",
@@ -79,7 +80,8 @@ window.verbatimPages[29] = {
     },
     {
       "text": "【桐哥提示】不同情况下的收缴",
-      "heading": true
+      "heading": true,
+      "topic": "t29-3"
     },
     {
       "entry": "①.当场收缴违禁品",
@@ -155,7 +157,8 @@ window.verbatimPages[29] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t29-8"
     },
     {
       "entry": "不适用快速办理情形",
@@ -219,7 +222,8 @@ window.verbatimPages[29] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t29-9"
     },
     {
       "entry": "告知程序",
@@ -253,7 +257,8 @@ window.verbatimPages[29] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t29-10"
     },
     {
       "entry": "询问笔录制作",
@@ -290,7 +295,8 @@ window.verbatimPages[29] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t29-11"
     }
   ]
 };

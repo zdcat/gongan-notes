@@ -36,7 +36,8 @@ window.verbatimPages[10] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t10-0"
     }
   ]
 };

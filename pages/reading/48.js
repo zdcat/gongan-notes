@@ -95,7 +95,8 @@ window.verbatimPages[48] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t48-2"
     },
     {
       "comparison": true,
@@ -206,7 +207,8 @@ window.verbatimPages[48] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t48-4"
     },
     {
       "comparison": true,
@@ -240,7 +242,8 @@ window.verbatimPages[48] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t48-5"
     }
   ]
 };

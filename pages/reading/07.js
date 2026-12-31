@@ -15,7 +15,8 @@ window.verbatimPages[7] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t7-0"
     },
     {
       "entry": "治安行政案件",
@@ -205,7 +206,8 @@ window.verbatimPages[7] = {
         {
           "text": "（七）视听资料、电子数据。证据必须经过查证属实，才能作为定案的根据。"
         }
-      ]
+      ],
+      "topic": "t7-24"
     }
   ]
 };

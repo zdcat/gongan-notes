@@ -24,7 +24,8 @@ window.verbatimPages[33] = {
         {
           "text": "【精神罚】警告应当是以书面形式作出（《行政处罚决定书》）；口头警告不属于处罚"
         }
-      ]
+      ],
+      "topic": "t33-2"
     },
     {
       "entry": "罚款【新法修改】",
@@ -82,7 +83,8 @@ window.verbatimPages[33] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t33-3"
     },
     {
       "entry": "行政拘留",
@@ -122,7 +124,8 @@ window.verbatimPages[33] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t33-4"
     },
     {
       "entry": "吊销公安机关发放的许可证",
@@ -156,7 +159,8 @@ window.verbatimPages[33] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t33-5"
     },
     {
       "entry": "限期出境",
@@ -164,7 +168,8 @@ window.verbatimPages[33] = {
         {
           "text": "【行为罚】只针对外国人"
         }
-      ]
+      ],
+      "topic": "t33-6"
     },
     {
       "entry": "驱逐出境",
@@ -172,7 +177,8 @@ window.verbatimPages[33] = {
         {
           "text": "【行为罚】只针对外国人"
         }
-      ]
+      ],
+      "topic": "t33-7"
     },
     {
       "text": "【新法速递】治安处罚决定一般是由县级以上公安机关作出，派出所可以作出警告和1000元以下罚款的处罚决定",
@@ -186,7 +192,8 @@ window.verbatimPages[33] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t33-8"
     },
     {
       "image": "pages/transcript/33-figure-0.webp",
@@ -208,7 +215,8 @@ window.verbatimPages[33] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t33-9"
     }
   ]
 };

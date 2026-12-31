@@ -176,7 +176,8 @@ window.verbatimPages[54] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t54-5"
     },
     {
       "comparison": true,
@@ -218,7 +219,8 @@ window.verbatimPages[54] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t54-7"
     },
     {
       "comparison": true,

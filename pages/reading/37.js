@@ -32,7 +32,8 @@ window.verbatimPages[37] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t37-0"
     },
     {
       "entry": "通知家属",
@@ -63,7 +64,8 @@ window.verbatimPages[37] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t37-1"
     },
     {
       "entry": "行政拘留不执行",
@@ -112,7 +114,8 @@ window.verbatimPages[37] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t37-2"
     },
     {
       "entry": "中止（停止）行政拘留",
@@ -143,14 +146,16 @@ window.verbatimPages[37] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t37-3"
     },
     {
       "text": "【桐哥拓展】"
     },
     {
       "text": "一、如何认定“初次违法治安管理”",
-      "heading": true
+      "heading": true,
+      "topic": "t37-5"
     },
     {
       "text": "因为有很多机构在讲“初次违反治安管理”的时候援引的是若干年前《公安机关执行<中华人民共和国治安管理处罚法〉有关问题的解释（二）》，但是孙茂利部长于2021年针对《公安机关办理行政案件程序规定》已经对上述解释内容不再适用的问题进行了说明解释，现在为大家提供孙茂利部长针对“初次违反治安管理”概念的具体释义："

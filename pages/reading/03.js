@@ -93,7 +93,8 @@ window.verbatimPages[3] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t3-0"
     },
     {
       "entry": "“三个当场”制度【高频】",
@@ -101,7 +102,8 @@ window.verbatimPages[3] = {
         {
           "text": "对报案人上门报案的，公安机关应当①.当场进行网上接报案登记；②.当场接受证据材料；③.当场出具回执并告知查询案件进展情况、投诉举报监督的方式和途径"
         }
-      ]
+      ],
+      "topic": "t3-1"
     },
     {
       "image": "pages/transcript/03-figure-0.webp",
@@ -126,7 +128,8 @@ window.verbatimPages[3] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t3-2"
     }
   ]
 };

@@ -56,7 +56,8 @@ window.verbatimPages[16] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t16-2"
     },
     {
       "entry": "行政强制措施实施顺序",
@@ -120,7 +121,8 @@ window.verbatimPages[16] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t16-3"
     },
     {
       "entry": "桐哥提示",
@@ -156,7 +158,8 @@ window.verbatimPages[16] = {
         1040,
         591
       ],
-      "title": "拘留审查／延长拘留审查决定书"
+      "title": "拘留审查／延长拘留审查决定书",
+      "topic": "t16-6"
     }
   ]
 };

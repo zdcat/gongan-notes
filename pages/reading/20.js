@@ -76,7 +76,8 @@ window.verbatimPages[20] = {
         {
           "text": "2 名以上人民警察"
         }
-      ]
+      ],
+      "topic": "t20-12"
     },
     {
       "entry": "令状问题",
@@ -125,7 +126,8 @@ window.verbatimPages[20] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t20-13"
     },
     {
       "entry": "检查妇女身体",
@@ -154,7 +156,8 @@ window.verbatimPages[20] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t20-14"
     },
     {
       "entry": "检查笔录见证人",
@@ -168,7 +171,8 @@ window.verbatimPages[20] = {
         {
           "text": "③.检查时的全程录音录像可以替代检查笔录，但应对关键内容和相应时段等作文字说明检见证人不能是公安机关的聘用人员，更不能是与本案有任何牵连的人"
         }
-      ]
+      ],
+      "topic": "t20-15"
     }
   ]
 };

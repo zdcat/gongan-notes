@@ -64,7 +64,8 @@ window.verbatimPages[44] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t44-7"
     },
     {
       "comparison": true,

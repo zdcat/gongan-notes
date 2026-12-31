@@ -53,7 +53,8 @@ window.verbatimPages[57] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t57-1"
     },
     {
       "comparison": true,

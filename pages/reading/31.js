@@ -39,7 +39,8 @@ window.verbatimPages[31] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t31-4"
     },
     {
       "entry": "对未成年人的处罚",
@@ -67,7 +68,8 @@ window.verbatimPages[31] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t31-5"
     },
     {
       "entry": "对精神病人的处罚",
@@ -92,7 +94,8 @@ window.verbatimPages[31] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t31-6"
     },
     {
       "entry": "对盲聋哑人的处罚",
@@ -100,7 +103,8 @@ window.verbatimPages[31] = {
         {
           "text": "盲人或者又聋又哑的人违反治安管理的，可以从轻、减轻或者不予行政处罚"
         }
-      ]
+      ],
+      "topic": "t31-7"
     },
     {
       "entry": "对醉酒人的处罚",
@@ -108,7 +112,8 @@ window.verbatimPages[31] = {
         {
           "text": "醉酒的人违反治安管理的，应当给予处罚。"
         }
-      ]
+      ],
+      "topic": "t31-8"
     },
     {
       "entry": "对单位的处罚",
@@ -116,7 +121,8 @@ window.verbatimPages[31] = {
         {
           "text": "单位违反治安管理的，处罚其直接负责的主管人员和其他直接责任人员"
         }
-      ]
+      ],
+      "topic": "t31-9"
     },
     {
       "entry": "应当从轻、减轻处罚或者不予行政处罚情形【新法修改】",
@@ -153,7 +159,8 @@ window.verbatimPages[31] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t31-10"
     },
     {
       "entry": "应当从重处罚情形【新法修改】",
@@ -200,7 +207,8 @@ window.verbatimPages[31] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t31-11"
     },
     {
       "entry": "一人多案",
@@ -208,7 +216,8 @@ window.verbatimPages[31] = {
         {
           "text": "一人有两种以上违法行为的，分别决定，合并执行，可以制作一份决定书，分别写明对每种违法行为的处理内容和合并执行的内容。"
         }
-      ]
+      ],
+      "topic": "t31-12"
     },
     {
       "entry": "一案多人",
@@ -216,7 +225,8 @@ window.verbatimPages[31] = {
         {
           "text": "一个案件有多个违法行为人的，分别决定，可以制作一式多份决定书，写明给予每个人的处理决定，分别送达每一个违法行为人。"
         }
-      ]
+      ],
+      "topic": "t31-13"
     }
   ]
 };

@@ -29,7 +29,8 @@ window.verbatimPages[25] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t25-0"
     },
     {
       "section": "s20",
@@ -101,7 +102,8 @@ window.verbatimPages[25] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t25-2"
     },
     {
       "entry": "组织部门",
@@ -109,7 +111,8 @@ window.verbatimPages[25] = {
         {
           "text": "听证由公安机关法制部门组织实施，并且不收取费用。"
         }
-      ]
+      ],
+      "topic": "t25-3"
     }
   ]
 };

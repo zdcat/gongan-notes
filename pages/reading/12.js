@@ -99,7 +99,8 @@ window.verbatimPages[12] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t12-11"
     },
     {
       "cells": [
@@ -139,7 +140,8 @@ window.verbatimPages[12] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t12-12"
     },
     {
       "cells": [
@@ -167,7 +169,8 @@ window.verbatimPages[12] = {
           }
         ]
       ],
-      "header": false
+      "header": false,
+      "topic": "t12-13"
     },
     {
       "text": "【例题4】：何坝镇派出所接指令后，值班副所长老安立即带民警2人赶到现场，发现罗某醉酒，不停辱骂李某，经口头制止无效后，民警对罗某进行约束，可以使用的装备有：（）（2019年国考，多选）"

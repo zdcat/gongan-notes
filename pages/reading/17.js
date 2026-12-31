@@ -58,7 +58,8 @@ window.verbatimPages[17] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t17-2"
     },
     {
       "entry": "拘留审查期限",
@@ -77,7 +78,8 @@ window.verbatimPages[17] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t17-3"
     },
     {
       "entry": "应当解除拘留审查情形",
@@ -97,7 +99,8 @@ window.verbatimPages[17] = {
         {
           "text": "（五）其他应当解除拘留审查的。"
         }
-      ]
+      ],
+      "topic": "t17-4"
     },
     {
       "entry": "不适用拘留审查，可以限制其活动范围情形",
@@ -128,7 +131,8 @@ window.verbatimPages[17] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t17-5"
     },
     {
       "text": "【例题8】某县公安局治安大队民警在查处辖区内张某涉嫌为赌博提供条件案时，拟对张某经营的游艺室采取查封措施。依据《行政强制法》，下列程序符合法律规定的是：（）（2019年国考，单选）"

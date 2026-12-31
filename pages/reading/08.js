@@ -43,7 +43,8 @@ window.verbatimPages[8] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t8-0"
     },
     {
       "entry": "取证环节出具的文书",
@@ -112,7 +113,8 @@ window.verbatimPages[8] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t8-1"
     },
     {
       "entry": "证人",
@@ -136,7 +138,8 @@ window.verbatimPages[8] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t8-2"
     },
     {
       "entry": "调取证据",
@@ -206,7 +209,8 @@ window.verbatimPages[8] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t8-3"
     }
   ]
 };

@@ -66,7 +66,8 @@ window.verbatimPages[62] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t62-1"
     },
     {
       "comparison": true,
@@ -99,7 +100,8 @@ window.verbatimPages[62] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t62-2"
     },
     {
       "comparison": true,
@@ -166,7 +168,8 @@ window.verbatimPages[62] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t62-4"
     },
     {
       "comparison": true,

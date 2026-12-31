@@ -50,7 +50,8 @@ window.verbatimPages[43] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t43-5"
     },
     {
       "section": "s32",
@@ -103,7 +104,8 @@ window.verbatimPages[43] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t43-7"
     },
     {
       "entry": "终止调查",
@@ -128,7 +130,8 @@ window.verbatimPages[43] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t43-8"
     },
     {
       "section": "s33",
@@ -160,7 +163,8 @@ window.verbatimPages[43] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t43-10"
     },
     {
       "entry": "文书送达方式【2023年公安院校联考、2025年国考均给予考查】",
@@ -206,7 +210,8 @@ window.verbatimPages[43] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t43-11"
     }
   ]
 };

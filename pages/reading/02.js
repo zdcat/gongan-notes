@@ -88,7 +88,8 @@ window.verbatimPages[2] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t2-2"
     },
     {
       "entry": "行政案件立案审查时间",
@@ -131,7 +132,8 @@ window.verbatimPages[2] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t2-3"
     },
     {
       "entry": "网上登记",
@@ -148,7 +150,8 @@ window.verbatimPages[2] = {
         {
           "text": "②.重复报案、案件正在办理或已经办结的，应当作出解释，不再登记。"
         }
-      ]
+      ],
+      "topic": "t2-4"
     }
   ]
 };

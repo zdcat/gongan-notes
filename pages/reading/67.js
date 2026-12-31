@@ -39,7 +39,8 @@ window.verbatimPages[67] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t67-1"
     },
     {
       "comparison": true,
@@ -102,7 +103,8 @@ window.verbatimPages[67] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t67-3"
     },
     {
       "comparison": true,
@@ -156,7 +158,8 @@ window.verbatimPages[67] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t67-4"
     },
     {
       "comparison": true,
@@ -222,7 +225,8 @@ window.verbatimPages[67] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t67-7"
     }
   ]
 };

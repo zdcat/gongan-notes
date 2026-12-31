@@ -104,7 +104,8 @@ window.verbatimPages[70] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t70-4"
     },
     {
       "comparison": true,
@@ -146,14 +147,16 @@ window.verbatimPages[70] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t70-6"
     },
     {
       "text": "【桐哥敲黑板】",
       "heading": true
     },
     {
-      "text": "新《治安管理处罚法》涉及数额及时间的变化，主要有："
+      "text": "新《治安管理处罚法》涉及数额及时间的变化，主要有：",
+      "topic": "t70-8"
     },
     {
       "text": "①.派出所处罚权限从原来的500元以下变更为1000元以下；"

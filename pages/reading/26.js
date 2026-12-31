@@ -35,10 +35,12 @@ window.verbatimPages[26] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t26-0"
     },
     {
-      "text": "桐哥提示："
+      "text": "桐哥提示：",
+      "topic": "t26-1"
     },
     {
       "text": "①.听证程序基于违法嫌疑人的申请而启动，不需要经过公安机关的特别批准",
@@ -240,7 +242,8 @@ window.verbatimPages[26] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t26-22"
     },
     {
       "entry": "适用情形",
@@ -299,7 +302,8 @@ window.verbatimPages[26] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t26-23"
     }
   ]
 };

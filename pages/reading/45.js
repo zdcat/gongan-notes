@@ -238,7 +238,8 @@ window.verbatimPages[45] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t45-7"
     }
   ]
 };

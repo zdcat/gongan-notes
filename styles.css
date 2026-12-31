@@ -73,7 +73,7 @@ input {
 .top-actions, #search-form, .source-actions { display: flex; gap: .5rem; align-items: center; }
 #search { width: clamp(7rem, 20vw, 18rem); }
 .contents-button { display: none; }
-.layout { display: grid; grid-template-columns: 235px minmax(0, 1fr); }
+.layout { display: grid; grid-template-columns: clamp(235px, 22vw, 315px) minmax(0, 1fr); }
 .sidebar {
   position: sticky;
   top: var(--topbar-height);
@@ -86,9 +86,32 @@ input {
 }
 .sidebar h2 { margin: 0 .55rem .65rem; font-size: 1rem; }
 .sidebar ul { list-style: none; margin: 0; padding: 0; }
-.sidebar ul ul { margin-left: .65rem; padding-left: .35rem; border-left: 1px solid var(--line); }
+.sidebar ul ul { margin-left: .68rem; padding-left: .4rem; border-left: 1px solid var(--line); }
+.contents-row { display: flex; align-items: flex-start; }
+.contents-toggle {
+  display: grid;
+  flex: 0 0 1.65rem;
+  min-height: 2.15rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+}
+.contents-toggle:hover { background: #ece7dc; }
+.contents-toggle::before {
+  content: "";
+  width: .42rem;
+  height: .42rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+.contents-toggle[aria-expanded="true"]::before { transform: translateY(-.12rem) rotate(45deg); }
 .sidebar a {
   display: block;
+  flex: 1;
+  min-width: 0;
   padding: .45rem .55rem;
   border-radius: .4rem;
   color: #423a32;
@@ -267,6 +290,8 @@ h2 { font-size: 1rem; }
 }
 .section-depth-2 { padding: .35rem .65rem; border-inline-start: 3px solid #c28e7f; background: #faf1e8; font-size: 1.15rem; }
 .section-depth-3 { padding: .25rem .55rem; border-inline-start: 2px solid #ddc7b5; font-size: 1.07rem; }
+.section-depth-4 { padding: .2rem .5rem; border-inline-start: 2px solid #ddc7b5; font-size: 1rem; }
+.table-entry > .section-heading { margin: 0 0 .45rem; }
 .transcript figure { margin: 1.1rem 0; padding: .65rem; border: 1px solid var(--line); border-radius: .55rem; background: #faf7f0; }
 .transcript figure a { display: block; }
 .transcript figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: .2rem; }

@@ -115,7 +115,8 @@ window.verbatimPages[49] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t49-1"
     },
     {
       "comparison": true,

@@ -30,7 +30,8 @@ window.verbatimPages[36] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t36-0"
     },
     {
       "entry": "拘留日期计算",
@@ -70,7 +71,8 @@ window.verbatimPages[36] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t36-1"
     },
     {
       "entry": "被拘留后发现又涉嫌刑事犯罪暂缓行政拘留及临时出所【新法修改】",
@@ -158,7 +160,8 @@ window.verbatimPages[36] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t36-2"
     }
   ]
 };

@@ -74,7 +74,8 @@ window.verbatimPages[61] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t61-2"
     },
     {
       "comparison": true,
@@ -121,7 +122,8 @@ window.verbatimPages[61] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t61-4"
     },
     {
       "comparison": true,
@@ -158,7 +160,8 @@ window.verbatimPages[61] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t61-5"
     },
     {
       "comparison": true,
@@ -235,7 +238,8 @@ window.verbatimPages[61] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t61-7"
     },
     {
       "comparison": true,
@@ -256,7 +260,8 @@ window.verbatimPages[61] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t61-8"
     }
   ]
 };

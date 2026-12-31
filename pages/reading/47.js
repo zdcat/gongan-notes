@@ -131,7 +131,8 @@ window.verbatimPages[47] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t47-4"
     },
     {
       "comparison": true,
@@ -189,7 +190,8 @@ window.verbatimPages[47] = {
           ]
         }
       ],
-      "sourceCheck": true
+      "sourceCheck": true,
+      "topic": "t47-5"
     },
     {
       "comparison": true,
@@ -262,7 +264,8 @@ window.verbatimPages[47] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t47-7"
     },
     {
       "comparison": true,
@@ -286,7 +289,8 @@ window.verbatimPages[47] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t47-8"
     }
   ]
 };

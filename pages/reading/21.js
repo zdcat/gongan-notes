@@ -7,7 +7,8 @@ window.verbatimPages[21] = {
         648
       ],
       "title": "笔录与检查证样式",
-      "sourceCheck": true
+      "sourceCheck": true,
+      "topic": "t21-0"
     },
     {
       "text": "检查完毕后附卷"
@@ -55,7 +56,8 @@ window.verbatimPages[21] = {
         {
           "text": "指派或聘请有专门知识的人，聘请本公安机关以外的人进行鉴定，应经公安机关办案部门负责人批准，制作鉴定聘请书"
         }
-      ]
+      ],
+      "topic": "t21-8"
     },
     {
       "entry": "种类",
@@ -81,7 +83,8 @@ window.verbatimPages[21] = {
         {
           "text": "②.应当鉴证情形：涉案物品价值不明或难以确定，应委托价格鉴证机构估价"
         }
-      ]
+      ],
+      "topic": "t21-9"
     }
   ]
 };

@@ -157,7 +157,8 @@ window.verbatimPages[6] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t6-24"
     },
     {
       "text": "（二）本人或者其近亲属与本案有利害关系的；"
@@ -183,7 +184,8 @@ window.verbatimPages[6] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t6-27"
     },
     {
       "text": "②.申请回避：当事人及法定代理人要求回避的，应当提出申请，说明理由。口头提出申提出回避的三种"
@@ -257,7 +259,8 @@ window.verbatimPages[6] = {
           ],
           "pending": true
         }
-      ]
+      ],
+      "topic": "t6-33"
     },
     {
       "text": "②.回避决定作出后，不得参与该行政案件的调查、审核和审批工作；"

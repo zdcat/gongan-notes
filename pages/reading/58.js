@@ -64,7 +64,8 @@ window.verbatimPages[58] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t58-2"
     },
     {
       "comparison": true,
@@ -212,7 +213,8 @@ window.verbatimPages[58] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t58-7"
     }
   ]
 };

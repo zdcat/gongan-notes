@@ -36,7 +36,8 @@ window.verbatimPages[64] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t64-1"
     },
     {
       "comparison": true,
@@ -66,7 +67,8 @@ window.verbatimPages[64] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t64-2"
     },
     {
       "comparison": true,
@@ -125,7 +127,8 @@ window.verbatimPages[64] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t64-3"
     },
     {
       "comparison": true,
@@ -187,7 +190,8 @@ window.verbatimPages[64] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t64-5"
     },
     {
       "comparison": true,
@@ -208,7 +212,8 @@ window.verbatimPages[64] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t64-6"
     },
     {
       "comparison": true,
@@ -266,7 +271,8 @@ window.verbatimPages[64] = {
             }
           ]
         }
-      ]
+      ],
+      "topic": "t64-8"
     }
   ]
 };
