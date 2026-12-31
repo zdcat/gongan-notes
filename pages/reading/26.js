@@ -31,9 +31,12 @@ window.verbatimPages[26] = {
                 "十（屎）— 十日内举行。"
               ],
               "title": "",
-              "numbered": false
+              "numbered": false,
+              "noteFlow": true,
+              "horizontal": true
             }
-          ]
+          ],
+          "reference": "5日内提出申请"
         }
       ],
       "topic": "t26-0"
@@ -131,6 +134,24 @@ window.verbatimPages[26] = {
             },
             {
               "text": "雷哥拘留10天罚4千，翠花拘留3天。先听证后再作出处理决定（一起）。"
+            },
+            {
+              "branches": [
+                {
+                  "label": "仅部分违法嫌疑人申请听证",
+                  "branches": [
+                    {
+                      "label": "先举行听证",
+                      "branches": [
+                        {
+                          "label": "一并作出处理决定",
+                          "tone": "accent"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

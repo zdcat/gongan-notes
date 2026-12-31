@@ -98,6 +98,28 @@ window.verbatimPages[23] = {
           "title": "混杂辨认数量口诀",
           "body": [
             {
+              "branches": [
+                {
+                  "label": "混杂辨认",
+                  "branches": [
+                    {
+                      "label": "人 ≥7"
+                    },
+                    {
+                      "label": "照 ≥10"
+                    },
+                    {
+                      "label": "物 ≥5"
+                    },
+                    {
+                      "label": "尸体无限制",
+                      "tone": "accent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "text": "人 ≥7，照 ≥10，物 ≥5；尸体无限制。人照物七十五，尸体辨认不受限。"
             }
           ]
@@ -187,12 +209,14 @@ window.verbatimPages[23] = {
                 "南京警方签名、盖章，将原件或电子签名笔录返还沈阳警方。"
               ],
               "title": "",
-              "numbered": true
+              "numbered": true,
+              "noteFlow": true
             },
             {
               "text": "三方签名均有。"
             }
-          ]
+          ],
+          "reference": "要进行远程视频询问、处罚前告知的"
         }
       ],
       "topic": "t23-15"

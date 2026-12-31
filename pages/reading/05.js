@@ -170,9 +170,12 @@ window.verbatimPages[5] = {
                 "E（下车）"
               ],
               "title": "原批注路线",
-              "numbered": false
+              "numbered": false,
+              "noteFlow": true,
+              "horizontal": true
             }
-          ]
+          ],
+          "reference": "案发后客车最初停靠地公安机关管辖"
         }
       ]
     },
@@ -183,7 +186,24 @@ window.verbatimPages[5] = {
           "title": "铁路与车票",
           "body": [
             {
-              "text": "铁路／火车行驶中 → 铁路公安管辖。“票相关” → 铁路公安、地方公安都可管辖。"
+              "branches": [
+                {
+                  "label": "铁路／火车行驶中",
+                  "branches": [
+                    {
+                      "label": "铁路公安管辖"
+                    }
+                  ]
+                },
+                {
+                  "label": "票相关",
+                  "branches": [
+                    {
+                      "label": "铁路公安、地方公安都可管辖"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "text": "必要时，可以移送主要违法行为发生地的铁路或地方公安机关管辖。"
@@ -212,7 +232,24 @@ window.verbatimPages[5] = {
           "title": "境外赌博",
           "body": [
             {
-              "text": "网络参与 → 所在地公安机关管辖。赴境外、结算在国内 → 结算地公安机关。"
+              "branches": [
+                {
+                  "label": "网络参与",
+                  "branches": [
+                    {
+                      "label": "所在地公安机关管辖"
+                    }
+                  ]
+                },
+                {
+                  "label": "赴境外、结算在国内",
+                  "branches": [
+                    {
+                      "label": "结算地公安机关"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

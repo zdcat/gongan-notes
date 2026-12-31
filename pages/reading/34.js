@@ -67,12 +67,50 @@ window.verbatimPages[34] = {
                 "行政强制执行（后）"
               ],
               "title": "",
-              "numbered": false
+              "numbered": false,
+              "noteFlow": true,
+              "horizontal": true
             },
             {
-              "text": "违法不从 → 强制传唤 → 10天拘留（✓），并2000元罚款（×）→ 催告 → 作出行政强制执行决定并送达 → 执行。"
+              "steps": [
+                "违法不从",
+                "强制传唤"
+              ],
+              "title": "原批注示例",
+              "numbered": false,
+              "noteFlow": true,
+              "horizontal": true
+            },
+            {
+              "branches": [
+                {
+                  "label": "行政处罚",
+                  "branches": [
+                    {
+                      "label": "10天拘留 ✓"
+                    },
+                    {
+                      "label": "并2000元罚款 ×",
+                      "tone": "accent",
+                      "body": [
+                        {
+                          "steps": [
+                            "催告",
+                            "作出行政强制执行决定并送达",
+                            "执行"
+                          ],
+                          "title": "",
+                          "numbered": false,
+                          "noteFlow": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
-          ]
+          ],
+          "reference": "行政处罚决定书载明的期限"
         }
       ],
       "topic": "t34-3"
@@ -100,6 +138,16 @@ window.verbatimPages[34] = {
           "body": [
             {
               "text": "先礼后兵。"
+            },
+            {
+              "steps": [
+                "催告",
+                "作出行政强制执行决定并送达",
+                "执行"
+              ],
+              "title": "",
+              "numbered": false,
+              "noteFlow": true
             }
           ]
         }
@@ -127,9 +175,19 @@ window.verbatimPages[34] = {
           "title": "原版圈画",
           "body": [
             {
-              "text": "原页在“催告书上有没救济途径”旁标了三颗星，另写“行政行为 → 法定义务的变更”。"
+              "text": "★★★ 催告书上有没救济途径"
+            },
+            {
+              "steps": [
+                "行政行为",
+                "法定义务的变更"
+              ],
+              "title": "",
+              "numbered": false,
+              "noteFlow": true
             }
-          ]
+          ],
+          "reference": "催告书上有没救济途径"
         }
       ]
     },

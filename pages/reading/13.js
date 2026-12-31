@@ -63,32 +63,59 @@ window.verbatimPages[13] = {
             {
               "text": "普通传唤不属于行政强制措施；强制传唤属于行政强制措施。"
             }
-          ]
+          ],
+          "reference": "办案部门"
         },
         {
           "title": "书面与口头传唤，到案和离开时间由谁填",
           "body": [
             {
-              "table": {
-                "headers": [
-                  "案件",
-                  "书面传唤 · 传唤证",
-                  "口头传唤 · 笔录"
-                ],
-                "rows": [
-                  [
-                    "治安案件",
-                    "被传唤人写（×民警）",
-                    "民警在询问笔录注明，不补证"
-                  ],
-                  [
-                    "刑事案件",
-                    "被传唤人写（×民警）",
-                    "被传唤人在讯问笔录注明，不补证"
+              "comparison": true,
+              "branches": [
+                {
+                  "label": "治安案件",
+                  "branches": [
+                    {
+                      "label": "书面传唤 · 《传唤证》",
+                      "branches": [
+                        {
+                          "label": "被传唤人写（×民警）"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "口头传唤 · 《询问笔录》",
+                      "branches": [
+                        {
+                          "label": "民警在询问笔录注明，不补证",
+                          "tone": "accent"
+                        }
+                      ]
+                    }
                   ]
-                ]
-              },
-              "title": ""
+                },
+                {
+                  "label": "刑事案件",
+                  "branches": [
+                    {
+                      "label": "书面传唤 · 《传唤证》",
+                      "branches": [
+                        {
+                          "label": "被传唤人写（×民警）"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "口头传唤 · 《讯问笔录》",
+                      "branches": [
+                        {
+                          "label": "被传唤人在讯问笔录注明，不补证"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "text": "口诀：只有治安案件中的口头传唤由民警签。",
@@ -113,7 +140,8 @@ window.verbatimPages[13] = {
             {
               "text": "（口头传唤／被扭送／自动投案的被询问／讯问人____月____日____时____分到达，____月____日____时____分离开，本人签名：____。）"
             }
-          ]
+          ],
+          "reference": "到案时间、离开时间"
         }
       ],
       "topic": "t13-2"
@@ -136,14 +164,22 @@ window.verbatimPages[13] = {
           "title": "现场发现的两种情形",
           "body": [
             {
-              "steps": [
-                "案发现场",
-                "案发现场以外"
-              ],
-              "title": "",
-              "numbered": true
+              "branches": [
+                {
+                  "label": "现场发现",
+                  "branches": [
+                    {
+                      "label": "案发现场"
+                    },
+                    {
+                      "label": "案发现场以外"
+                    }
+                  ]
+                }
+              ]
             }
-          ]
+          ],
+          "reference": "案发现场之外"
         }
       ],
       "topic": "t13-3"
@@ -192,12 +228,36 @@ window.verbatimPages[13] = {
                 "回单位之后，立即向单位负责人报告并补办批准手续 → 《行政强制执行决定书》。"
               ],
               "title": "",
-              "numbered": true
+              "numbered": true,
+              "noteFlow": true
             },
             {
-              "text": "治安案件 → 强制传唤。刑事案件 → 拘传，拘传必有证。"
+              "branches": [
+                {
+                  "label": "治安案件",
+                  "branches": [
+                    {
+                      "label": "强制传唤"
+                    }
+                  ]
+                },
+                {
+                  "label": "刑事案件",
+                  "branches": [
+                    {
+                      "label": "拘传",
+                      "body": [
+                        {
+                          "text": "拘传必有证。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
-          ]
+          ],
+          "reference": "立即向单位负责人报告并且补办批准手续"
         }
       ],
       "topic": "t13-4"
@@ -217,25 +277,33 @@ window.verbatimPages[13] = {
           "title": "告知对象与内容",
           "body": [
             {
-              "table": {
-                "headers": [
-                  "对象",
-                  "告知内容"
-                ],
-                "rows": [
-                  [
-                    "本人",
-                    "原因＋依据"
-                  ],
-                  [
-                    "家属",
-                    "原因＋处所"
+              "branches": [
+                {
+                  "label": "传唤告知",
+                  "branches": [
+                    {
+                      "label": "本人",
+                      "branches": [
+                        {
+                          "label": "原因＋依据"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "家属",
+                      "tone": "accent",
+                      "branches": [
+                        {
+                          "label": "原因＋处所"
+                        }
+                      ]
+                    }
                   ]
-                ]
-              },
-              "title": ""
+                }
+              ]
             }
-          ]
+          ],
+          "reference": "告知程序"
         }
       ],
       "topic": "t13-5"
@@ -255,9 +323,25 @@ window.verbatimPages[13] = {
           "title": "原版圈画",
           "body": [
             {
-              "text": "继续盘问情形圈出了“指控”“嫌疑”“可能”。"
+              "branches": [
+                {
+                  "label": "继续盘问",
+                  "branches": [
+                    {
+                      "label": "指控"
+                    },
+                    {
+                      "label": "嫌疑"
+                    },
+                    {
+                      "label": "可能"
+                    }
+                  ]
+                }
+              ]
             }
-          ]
+          ],
+          "reference": "继续盘问情形"
         }
       ],
       "topic": "t13-6"
@@ -274,12 +358,35 @@ window.verbatimPages[13] = {
           "title": "异地传唤的三项材料",
           "body": [
             {
-              "text": "办案协作函件、人民警察证、传唤证。"
+              "branches": [
+                {
+                  "label": "异地传唤",
+                  "branches": [
+                    {
+                      "label": "办案协作函件"
+                    },
+                    {
+                      "label": "人民警察证"
+                    },
+                    {
+                      "label": "传唤证"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "text": "例：A地警方去B地传唤嫌疑人，将其传唤到B地指定处所。"
+              "steps": [
+                "A地警方",
+                "去B地传唤嫌疑人",
+                "将其传唤到B地指定处所"
+              ],
+              "title": "原批注例子",
+              "numbered": false,
+              "noteFlow": true
             }
-          ]
+          ],
+          "reference": "必须持有“三证”"
         }
       ],
       "topic": "t13-7"

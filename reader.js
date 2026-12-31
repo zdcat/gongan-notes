@@ -12,6 +12,7 @@ let currentTopic = null;
 let currentView = "text";
 let sourceWidth = null;
 let renderVersion = 0;
+let noteReferenceCount = 0;
 const pageScripts = new Map();
 window.verbatimPages = {};
 const originalWidth = Number(elements["original-page"].getAttribute("width"));
@@ -120,7 +121,29 @@ function renderFigure(block) {
   return figure;
 }
 
-function renderNotes(notes, fragment, headingLevel) {
+function markNoteReference(element, phrase) {
+  if (!element) return null;
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const start = node.data.indexOf(phrase);
+    if (start < 0) continue;
+    const marked = node.parentElement.closest(".note-reference-target");
+    if (marked) return marked;
+    const match = node.splitText(start);
+    match.splitText(phrase.length);
+    const mark = document.createElement("mark");
+    mark.className = "note-reference-target";
+    mark.id = `note-reference-${++noteReferenceCount}`;
+    mark.tabIndex = -1;
+    match.replaceWith(mark);
+    mark.append(match);
+    return mark;
+  }
+  return null;
+}
+
+function renderNotes(notes, fragment, headingLevel, passage) {
   for (const note of notes) {
     const aside = document.createElement("aside");
     aside.className = "margin-note";
@@ -141,7 +164,25 @@ function renderNotes(notes, fragment, headingLevel) {
     const content = document.createElement("div");
     content.className = "margin-note-content";
     renderText(content, note.body, Math.min(6, headingLevel + 1));
-    aside.append(heading, content);
+    aside.append(heading);
+    if (note.reference) {
+      const reference = document.createElement("div");
+      reference.className = "note-reference";
+      const target = markNoteReference(passage, note.reference);
+      const quote = document.createElement(target ? "a" : "span");
+      quote.textContent = note.reference;
+      if (target) {
+        quote.href = `#${target.id}`;
+        quote.addEventListener("click", (event) => {
+          event.preventDefault();
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({ block: "center" });
+        });
+      }
+      reference.append(quote);
+      aside.append(reference);
+    }
+    aside.append(content);
     fragment.append(aside);
   }
 }
@@ -187,6 +228,60 @@ function renderTable(block) {
   return table;
 }
 
+function renderBranches(branches, headingLevel) {
+  const list = document.createElement("ul");
+  list.className = "note-branches";
+  list.setAttribute("role", "list");
+  for (const branch of branches) {
+    const item = document.createElement("li");
+    const label = document.createElement("strong");
+    label.className = "note-branch-label";
+    label.textContent = branch.label;
+    if (branch.tone) label.dataset.tone = branch.tone;
+    item.append(label);
+    if (branch.body?.length) {
+      const content = document.createElement("div");
+      content.className = "note-branch-body";
+      renderText(content, branch.body, headingLevel);
+      item.append(content);
+    }
+    if (branch.branches) item.append(renderBranches(branch.branches, headingLevel));
+    list.append(item);
+  }
+  return list;
+}
+
+function renderNoteRange(range) {
+  const figure = document.createElement("figure");
+  figure.className = "note-range";
+  const caption = document.createElement("figcaption");
+  caption.textContent = range.title;
+  figure.append(caption);
+  for (const band of range.bands) {
+    const label = document.createElement("span");
+    label.className = "note-range-label";
+    label.textContent = band.label;
+    const track = document.createElement("div");
+    track.className = "note-range-track";
+    track.setAttribute("aria-hidden", "true");
+    const bar = document.createElement("div");
+    bar.className = "note-range-bar";
+    bar.style.width = `${band.to / range.max * 100}%`;
+    track.append(bar);
+    figure.append(label, track);
+  }
+  const axis = document.createElement("div");
+  axis.className = "note-range-axis";
+  for (const number of range.ticks) {
+    const tick = document.createElement("span");
+    tick.textContent = number;
+    tick.style.left = `${number / range.max * 100}%`;
+    axis.append(tick);
+  }
+  figure.append(axis);
+  return figure;
+}
+
 function renderSteps(block, headingLevel) {
   const element = document.createElement("section");
   element.className = "reading-sequence";
@@ -197,6 +292,8 @@ function renderSteps(block, headingLevel) {
   }
   const list = document.createElement("ol");
   list.className = block.numbered ? "numbered-steps" : "flow-steps";
+  if (block.noteFlow) list.classList.add("note-flow");
+  if (block.horizontal) list.classList.add("note-flow-horizontal");
   for (const step of block.steps) {
     const item = document.createElement("li");
     item.textContent = step;
@@ -222,6 +319,11 @@ function renderText(parent, blocks, headingLevel = 3) {
       element = topicHeading(detail);
     } else if (block.table) {
       element = renderTable(block);
+    } else if (block.branches) {
+      element = renderBranches(block.branches, headingLevel);
+      if (block.comparison) element.classList.add("note-branches-compare");
+    } else if (block.range) {
+      element = renderNoteRange(block.range);
     } else if (block.steps) {
       element = renderSteps(block, headingLevel);
     } else if (block.image) {
@@ -277,7 +379,9 @@ function renderText(parent, blocks, headingLevel = 3) {
       link.className = "reading-source-link";
       fragment.append(link);
     }
-    if (block.notes) renderNotes(block.notes, fragment, detail ? detailHeadingLevel : Math.min(6, headingLevel + 1));
+    if (block.notes) {
+      renderNotes(block.notes, fragment, detail ? detailHeadingLevel : Math.min(6, headingLevel + 1), element);
+    }
   }
   parent.replaceChildren(fragment);
 }
@@ -308,7 +412,7 @@ function loadScript(name) {
   if (!pageScripts.has(name)) {
     pageScripts.set(name, new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = `pages/reading/${name}.js?v=8`;
+      script.src = `pages/reading/${name}.js?v=9`;
       script.onload = resolve;
       script.onerror = () => {
         pageScripts.delete(name);
@@ -452,6 +556,7 @@ async function readLocation({ focus = false } = {}) {
       }
     }
     if (version !== renderVersion) return;
+    noteReferenceCount = 0;
     renderText(text, window.verbatimPages[pageNumber].body, continuedTopic ? continuedTopic.depth + 3 : 3);
     text.setAttribute("aria-busy", "false");
   }
