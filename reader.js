@@ -1,6 +1,8 @@
 "use strict";
 
 const notebook = window.noteBook;
+const part = window.activePart;
+const pagesDirectory = part.id === "1" ? "pages/" : `volumes/${part.id}/pages/`;
 const topics = new Map(notebook.contents.map((item) => [item.id, item]));
 history.scrollRestoration = "manual";
 const elements = Object.fromEntries(
@@ -23,6 +25,7 @@ function pageLink(page, topic, view = currentView) {
   const url = new URL(location.href);
   url.hash = "";
   url.search = "";
+  if (part.id !== "1") url.searchParams.set("part", part.id);
   url.searchParams.set("page", page);
   if (topic) url.searchParams.set("section", topic);
   if (view === "text") url.searchParams.set("view", "text");
@@ -446,7 +449,7 @@ function renderText(parent, blocks, headingLevel = 3) {
 }
 
 function asset(page, suffix = "") {
-  return `pages/${String(page).padStart(2, "0")}${suffix}.webp`;
+  return `${pagesDirectory}${String(page).padStart(2, "0")}${suffix}.webp`;
 }
 
 function openImage(title, source) {
@@ -471,7 +474,7 @@ function loadScript(name) {
   if (!pageScripts.has(name)) {
     pageScripts.set(name, new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = `pages/reading/${name}.js?v=10`;
+      script.src = `${pagesDirectory}reading/${name}.js?v=11`;
       script.onload = resolve;
       script.onerror = () => {
         pageScripts.delete(name);
@@ -562,9 +565,9 @@ async function readLocation({ focus = false } = {}) {
   const continuedTopic = notebook.contents.findLast((item) => !item.detail && item.page < currentPage);
   const firstDetail = notebook.contents.find((item) => item.detail && item.page === currentPage && item.sourceY < 205);
   currentTopic = exactTopic ?? openingTopic ?? firstDetail ?? continuedTopic;
-  const label = currentTopic?.title ?? "公安机关办理行政案件能力";
+  const label = currentTopic?.title;
 
-  document.title = `${label} · 公安行政案件笔记`;
+  document.title = label ? `${label} · ${part.title}` : part.title;
   elements["page-number"].textContent = `第 ${currentPage} 页 / 共 ${notebook.pageCount} 页`;
   const context = exactTopic?.title ?? (continuedTopic && !openingTopic ? `接上页 · ${continuedTopic.title}` : "");
   elements["page-context"].hidden = !context;
@@ -600,8 +603,10 @@ async function readLocation({ focus = false } = {}) {
   } else {
     elements["source-anchors"].replaceChildren();
     const text = elements["body-text"];
+    const status = elements["transcription-status"];
     const pageNumber = currentPage;
     if (!window.verbatimPages[pageNumber]) {
+      status.hidden = true;
       text.textContent = "正在加载文字整理稿…";
       text.setAttribute("aria-busy", "true");
       try {
@@ -616,7 +621,9 @@ async function readLocation({ focus = false } = {}) {
     }
     if (version !== renderVersion) return;
     noteReferenceCount = 0;
-    renderText(text, window.verbatimPages[pageNumber].body, continuedTopic ? continuedTopic.depth + 3 : 3);
+    const reading = window.verbatimPages[pageNumber];
+    status.hidden = !reading.transcriptionPending;
+    renderText(text, reading.body, continuedTopic ? continuedTopic.depth + 3 : 3);
     text.setAttribute("aria-busy", "false");
   }
   measureTopbar();

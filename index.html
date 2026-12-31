@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2eb">
-  <title>公安机关办理行政案件能力</title>
-  <link rel="stylesheet" href="styles.css?v=10">
-  <script defer src="notes.js?v=10"></script>
-  <script defer src="reader.js?v=10"></script>
+  <title>公安专业科目笔记</title>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script type="module" src="catalog.js?v=11"></script>
 </head>
 <body>
   <header id="topbar" class="topbar">
-    <div class="branding">
+    <label class="branding">
       <span class="book-icon" aria-hidden="true">▤</span>
-      <span>公安行政案件笔记</span>
-    </div>
+      <span class="visually-hidden">切换笔记分册</span>
+      <select id="part" class="part-picker"></select>
+    </label>
     <div class="top-actions">
       <form id="search-form" role="search">
         <label class="visually-hidden" for="search">搜索目录、正文和批注</label>
@@ -70,6 +70,7 @@
         </div>
         <div id="text-reader" hidden>
           <div class="transcript-toolbar">
+            <p id="transcription-status" class="transcription-status" hidden>文字整理稿 · 转写待校</p>
             <button id="show-body-source" type="button">对照 PDF 原页</button>
           </div>
           <div id="body-text" class="transcript card" aria-busy="true"></div>

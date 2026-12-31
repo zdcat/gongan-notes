@@ -1,0 +1,1 @@
+window.verbatimPages[27] = {"body":[{"text":"刑法例题答案","heading":true,"section":"p27-144"},{"title":"考点四","table":{"headers":["题号","答案"],"rows":[["1","ACD"]]}},{"title":"考点五","table":{"headers":["题号","答案"],"rows":[["1","D"],["2","CD"],["3","D"]]}}],"transcriptionPending":true};

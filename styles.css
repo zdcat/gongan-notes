@@ -9,6 +9,10 @@
   --accent: #8a382a;
   --accent-soft: #f2e4dc;
   --topbar-height: 65px;
+  --note-line: #83a598;
+  --note-edge: #d9e5dc;
+  --note-paper: #fcfdf9;
+  --note-ink: #245748;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -60,6 +64,17 @@ input {
   background: var(--paper);
 }
 .branding { display: flex; align-items: center; gap: .55rem; color: #302720; font-weight: 750; }
+.part-picker {
+  min-width: 0;
+  max-width: min(68vw, 30rem);
+  min-height: 2.35rem;
+  padding: .35rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
 .book-icon {
   display: grid;
   width: 2rem;
@@ -171,6 +186,7 @@ main { min-width: 0; width: 100%; max-width: 1680px; padding: 1.5rem clamp(.9rem
   color: var(--muted);
   font-size: .88rem;
 }
+.transcription-status { margin-inline-end: auto; }
 h2 { font-size: 1rem; }
 .card {
   min-width: 0;
@@ -192,10 +208,6 @@ h2 { font-size: 1rem; }
 .transcript .reading-lead { color: var(--accent); }
 .transcript .answer-option { padding-inline-start: .9rem; margin: .35rem 0; }
 .transcript .margin-note {
-  --note-ink: #245748;
-  --note-line: #83a598;
-  --note-edge: #d9e5dc;
-  --note-paper: #fcfdf9;
   margin: .9rem 0 1.4rem;
   padding: clamp(.9rem, 2.4vw, 1.35rem);
   border: 1px solid var(--note-edge);
