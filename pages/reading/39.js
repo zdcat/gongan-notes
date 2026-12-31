@@ -214,28 +214,31 @@ window.verbatimPages[39] = {
               ]
             },
             {
-              "branches": [
+              "text": "例：桐哥和雷哥互殴，调解后达成协议",
+              "heading": true
+            },
+            {
+              "transfers": [
                 {
-                  "label": "例：桐哥和雷哥互殴，调解后达成协议",
-                  "branches": [
-                    {
-                      "label": "雷哥 → 桐哥：500元（未履行）"
-                    },
-                    {
-                      "label": "桐哥 → 雷哥：1000元（履行）"
-                    },
-                    {
-                      "label": "达成协议后未履行成功",
-                      "branches": [
-                        {
-                          "label": "两个人都要处理",
-                          "tone": "accent"
-                        }
-                      ]
-                    }
-                  ]
+                  "from": "雷哥",
+                  "to": "桐哥",
+                  "amount": "500元",
+                  "status": "未履行",
+                  "fulfilled": false
+                },
+                {
+                  "from": "桐哥",
+                  "to": "雷哥",
+                  "amount": "1000元",
+                  "status": "已履行",
+                  "fulfilled": true
                 }
               ]
+            },
+            {
+              "text": "达成协议后未履行成功，两个人都要处理。",
+              "emphasis": ["两个人都要处理"],
+              "conclusion": true
             }
           ],
           "reference": "达成协议后不履行"

@@ -188,21 +188,35 @@ function renderNotes(notes, fragment, headingLevel, passage) {
 }
 
 function setParagraphText(element, block) {
-  if (!block.emphasis?.length) {
-    element.textContent = block.text;
-    return;
+  const lead = !block.heading && block.text.match(/^(?:【(?:新法速递|超级重点|桐哥提示|例题\d*)】|(?:注意|口诀|拓展|口头传唤|书面传唤)：)/)?.[0];
+  const phrases = [...new Set([lead, ...(block.emphasis ?? [])].filter(Boolean))];
+  const pattern = phrases.length
+    ? new RegExp(`(${phrases.map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g")
+    : null;
+  const starts = [0];
+  for (const phrase of block.breakBefore ?? []) {
+    const index = block.text.indexOf(phrase, starts.at(-1) + 1);
+    if (index > 0) starts.push(index);
   }
-  const pattern = block.emphasis.map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
-  const pieces = block.text.split(new RegExp(`(${pattern})`, "g"));
-  pieces.forEach((piece, index) => {
-    if (index % 2) {
-      const marked = document.createElement("strong");
-      marked.textContent = piece;
-      element.append(marked);
-    } else {
-      element.append(piece);
+  for (const [part, start] of starts.entries()) {
+    const text = block.text.slice(start, starts[part + 1]);
+    const line = starts.length === 1 ? element : document.createElement("span");
+    if (line !== element) {
+      line.className = "reading-clause";
+      element.append(line);
     }
-  });
+    const pieces = pattern ? text.split(pattern) : [text];
+    pieces.forEach((piece, index) => {
+      if (index % 2 === 0) {
+        if (piece) line.append(piece);
+        return;
+      }
+      const marked = document.createElement("strong");
+      if (lead === piece && part === 0 && index === 1 && pieces[0] === "") marked.className = "reading-lead";
+      marked.textContent = piece;
+      line.append(marked);
+    });
+  }
 }
 
 function renderTable(block) {
@@ -234,7 +248,7 @@ function renderBranches(branches, headingLevel) {
   list.setAttribute("role", "list");
   for (const branch of branches) {
     const item = document.createElement("li");
-    const label = document.createElement("strong");
+    const label = document.createElement(branch.branches || branch.tone ? "strong" : "span");
     label.className = "note-branch-label";
     label.textContent = branch.label;
     if (branch.tone) label.dataset.tone = branch.tone;
@@ -258,9 +272,15 @@ function renderNoteRange(range) {
   caption.textContent = range.title;
   figure.append(caption);
   for (const band of range.bands) {
-    const label = document.createElement("span");
+    const row = document.createElement("div");
+    row.className = "note-range-band";
+    const label = document.createElement("div");
     label.className = "note-range-label";
-    label.textContent = band.label;
+    const name = document.createElement("strong");
+    const amount = document.createElement("span");
+    name.textContent = band.label;
+    amount.textContent = band.amount;
+    label.append(name, amount);
     const track = document.createElement("div");
     track.className = "note-range-track";
     track.setAttribute("aria-hidden", "true");
@@ -268,7 +288,11 @@ function renderNoteRange(range) {
     bar.className = "note-range-bar";
     bar.style.width = `${band.to / range.max * 100}%`;
     track.append(bar);
-    figure.append(label, track);
+    const description = document.createElement("span");
+    description.className = "note-range-description";
+    description.textContent = band.description;
+    row.append(label, track, description);
+    figure.append(row);
   }
   const axis = document.createElement("div");
   axis.className = "note-range-axis";
@@ -279,6 +303,12 @@ function renderNoteRange(range) {
     axis.append(tick);
   }
   figure.append(axis);
+  if (range.detail) {
+    const detail = document.createElement("p");
+    detail.className = "note-range-detail";
+    detail.textContent = range.detail;
+    figure.append(detail);
+  }
   return figure;
 }
 
@@ -303,6 +333,32 @@ function renderSteps(block, headingLevel) {
   return element;
 }
 
+function renderNoteTransfers(transfers) {
+  const list = document.createElement("ul");
+  list.className = "note-transfers";
+  list.setAttribute("role", "list");
+  for (const { from, to, amount, status, fulfilled } of transfers) {
+    const item = document.createElement("li");
+    const sender = document.createElement("span");
+    const receiver = document.createElement("span");
+    const arrow = document.createElement("span");
+    const caption = document.createElement("strong");
+    const direction = document.createElement("span");
+    sender.textContent = from;
+    receiver.textContent = to;
+    arrow.className = "note-transfer-arrow";
+    direction.className = "visually-hidden";
+    direction.textContent = "支付";
+    arrow.append(direction, amount);
+    caption.textContent = status;
+    caption.className = "note-transfer-status";
+    if (!fulfilled) caption.dataset.tone = "accent";
+    item.append(sender, arrow, receiver, caption);
+    list.append(item);
+  }
+  return list;
+}
+
 function renderText(parent, blocks, headingLevel = 3) {
   const fragment = document.createDocumentFragment();
   for (const block of blocks) {
@@ -324,6 +380,8 @@ function renderText(parent, blocks, headingLevel = 3) {
       if (block.comparison) element.classList.add("note-branches-compare");
     } else if (block.range) {
       element = renderNoteRange(block.range);
+    } else if (block.transfers) {
+      element = renderNoteTransfers(block.transfers);
     } else if (block.steps) {
       element = renderSteps(block, headingLevel);
     } else if (block.image) {
@@ -371,6 +429,7 @@ function renderText(parent, blocks, headingLevel = 3) {
       element = document.createElement(block.heading ? `h${headingLevel}` : "p");
       if (block.heading) element.className = "paragraph-heading";
       if (block.option) element.className = "answer-option";
+      if (block.conclusion) element.classList.add("note-conclusion");
       setParagraphText(element, block);
     }
     if (element) fragment.append(element);
@@ -412,7 +471,7 @@ function loadScript(name) {
   if (!pageScripts.has(name)) {
     pageScripts.set(name, new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = `pages/reading/${name}.js?v=9`;
+      script.src = `pages/reading/${name}.js?v=10`;
       script.onload = resolve;
       script.onerror = () => {
         pageScripts.delete(name);
