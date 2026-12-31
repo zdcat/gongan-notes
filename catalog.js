@@ -1,4 +1,4 @@
-const parts = await import("./parts.js?v=13");
+const parts = await import("./parts.js?v=14");
 const part = parts.catalog.find(({ id }) => id === new URL(location.href).searchParams.get("part"))
   ?? parts.catalog[0];
 const picker = document.getElementById("part");
